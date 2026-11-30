@@ -1,0 +1,1663 @@
+{
+ "purpose": "official baseline source snapshots for AggReg 8-method comparison",
+ "download_method": "local GitHub codeload ZIP / shallow clone; uploaded to server (no git on server)",
+ "excluded": {
+  "dirs": [
+   ".git",
+   ".github",
+   "Comparison",
+   "Demo",
+   "Downstream",
+   "Process",
+   "STAIR_tools.egg-info",
+   "Tutorials",
+   "__pycache__",
+   "backup",
+   "build",
+   "dist",
+   "docs",
+   "tests"
+  ],
+  "suffixes": [
+   ".ipynb",
+   ".Rhistory",
+   ".DS_Store",
+   ".h5ad",
+   ".npz",
+   ".rds",
+   ".RDS",
+   ".h5",
+   ".png",
+   ".jpg",
+   ".pdf",
+   ".whl",
+   ".zip",
+   ".gz"
+  ],
+  "max_file_bytes": 8388608
+ },
+ "repos": {
+  "STAIR": {
+   "status": "packed",
+   "commit": "ea8e4750de4838c2a85f84a6627c3fb4e08ab9c8",
+   "n_files": 36,
+   "bytes": 5366991,
+   "files": [
+    {
+     "path": "STAIR/environment-python3.10.yaml",
+     "bytes": 748,
+     "sha256": "39b8cbfad6ce2e852e61ce3b946ba329f53b114e8c37ea5cfbe36da4cc140cab"
+    },
+    {
+     "path": "STAIR/environment-python3.12.yaml",
+     "bytes": 765,
+     "sha256": "8ce9af549d561dbe02b3dc087b111268521408a6ed73f7a69241018236661835"
+    },
+    {
+     "path": "STAIR/LICENSE",
+     "bytes": 1089,
+     "sha256": "859dd1aaaeb77f0c516928990aa46eceb781b58799b5a0f4f0699efbd276730a"
+    },
+    {
+     "path": "STAIR/README.md",
+     "bytes": 2976,
+     "sha256": "4bb6783cdf5d8bf72f998e3adba6d56f9dd80270f191ab1d21657c1690d49392"
+    },
+    {
+     "path": "STAIR/setup.py",
+     "bytes": 505,
+     "sha256": "3b5290379fe4fdd7f4b2d21a0dc950fb7c114adb6c5d024975d3a3520784ed3c"
+    },
+    {
+     "path": "STAIR/STAIR/ABA_annotation.py",
+     "bytes": 8873,
+     "sha256": "af23d9db91bbcdb3bc6b7cff1212b096acff199bc570eca73da0d02c2844c43c"
+    },
+    {
+     "path": "STAIR/STAIR/emb_alignment.py",
+     "bytes": 27962,
+     "sha256": "1f0c3533a5589ab8cb40d092ae09540613ce039d797d5660f91774b7da4f89bb"
+    },
+    {
+     "path": "STAIR/STAIR/loc_alignment.py",
+     "bytes": 12927,
+     "sha256": "4a507806c81b9ca67a2aaa259805a0bd83642f80e8c307210598743dec65353a"
+    },
+    {
+     "path": "STAIR/STAIR/loc_prediction.py",
+     "bytes": 14729,
+     "sha256": "997d0e66d22b90f95ccabfa682f1e8e57fefa26fff994cc20f9ec32907708ff3"
+    },
+    {
+     "path": "STAIR/STAIR/utils.py",
+     "bytes": 3588,
+     "sha256": "db62e891e9188ac8885858408866b9b93f73dd33508eb35eb94b25654844cada"
+    },
+    {
+     "path": "STAIR/STAIR/__init__.py",
+     "bytes": 128,
+     "sha256": "437114dcb78a7f2d57b4825c93a572061daca69d52daf42d2623177ee7f2e966"
+    },
+    {
+     "path": "STAIR/STAIR/ABAanno/ontology.csv",
+     "bytes": 45296,
+     "sha256": "c7637e8d1e6bd9e4b6c478f157ef87d99decb5e7e2e2d80163161326dcf84262"
+    },
+    {
+     "path": "STAIR/STAIR/ABAanno/ontology1.pkl",
+     "bytes": 303,
+     "sha256": "09b88f454a04b813bfa7c4059221d53fa561cf0d1eb036eeefe30c3b36190b77"
+    },
+    {
+     "path": "STAIR/STAIR/ABAanno/ontology1_reverse.pkl",
+     "bytes": 421,
+     "sha256": "6b7865d719fa6ae702b5d9d18614bfcb9fbd773736f4692867c1dc32a1f50a6e"
+    },
+    {
+     "path": "STAIR/STAIR/ABAanno/ontology2.pkl",
+     "bytes": 2383,
+     "sha256": "c82a47d077dd539379f1850d8f675008f4f522f8a08f3e2c38abcd6fca3eaad1"
+    },
+    {
+     "path": "STAIR/STAIR/ABAanno/ontology2_reverse.pkl",
+     "bytes": 3743,
+     "sha256": "13d93663f04bc27b5a2be3db942c079db6508534028f3c4619fca330aeb3d54e"
+    },
+    {
+     "path": "STAIR/STAIR/ABAanno/ontology_level1.csv",
+     "bytes": 668,
+     "sha256": "91b6c68efc4ffeeda50cc549ef9e0b06ea63a447563f4d7e6261eba2d4a86069"
+    },
+    {
+     "path": "STAIR/STAIR/ABAanno/ontology_level2.csv",
+     "bytes": 3906,
+     "sha256": "9cb7c6208f00f9178d044687303cbf782d4cfbf46f2d70484ee802884ce4ee9c"
+    },
+    {
+     "path": "STAIR/STAIR/ABAanno/ontology_level3.csv",
+     "bytes": 41244,
+     "sha256": "49fc900a0f3fc0a36b19e5ef5f607aa773d7a5688d12730e096ed27d6c604298"
+    },
+    {
+     "path": "STAIR/STAIR/ABAanno/__init__.py",
+     "bytes": 128,
+     "sha256": "437114dcb78a7f2d57b4825c93a572061daca69d52daf42d2623177ee7f2e966"
+    },
+    {
+     "path": "STAIR/STAIR/ABAanno/ccfv3/annotation_100.nrrd",
+     "bytes": 202483,
+     "sha256": "451e6a82f531d3db4b58056d024d3e2311703c2adc15cefa75e0268e7f0e69a4"
+    },
+    {
+     "path": "STAIR/STAIR/ABAanno/ccfv3/annotation_25.nrrd",
+     "bytes": 4035363,
+     "sha256": "c620cbcc562183e4dcd40250d440130501781f74b41de35b1c1bdabace290c42"
+    },
+    {
+     "path": "STAIR/STAIR/ABAanno/ccfv3/annotation_50.nrrd",
+     "bytes": 880845,
+     "sha256": "84e7cecea1b03af16e923c3639602b8324929f833425ba03582bf56f962ea0d4"
+    },
+    {
+     "path": "STAIR/STAIR/embedding/dataset_ae.py",
+     "bytes": 3922,
+     "sha256": "9fddcdef3fe44cb9f04b62ac2fcb3fe2cd411ab139c9b90b5874522b773ca0cc"
+    },
+    {
+     "path": "STAIR/STAIR/embedding/dataset_hgat.py",
+     "bytes": 6222,
+     "sha256": "055f83c7dbb103622cc3244fb3f3a69dd65c4262ae50ca7228302e3c1dcb94f9"
+    },
+    {
+     "path": "STAIR/STAIR/embedding/loss.py",
+     "bytes": 1019,
+     "sha256": "262f8b90756863a77c0c683baaf18021784238f90165dff70c6b1d5ad22e55e4"
+    },
+    {
+     "path": "STAIR/STAIR/embedding/module_ae.py",
+     "bytes": 5651,
+     "sha256": "116437482fea6b0009734e6894146ab6a046b051b9048beab7545a9e815d4770"
+    },
+    {
+     "path": "STAIR/STAIR/embedding/module_hgat.py",
+     "bytes": 9157,
+     "sha256": "cfe06b08aef5d77e6335a32b51a70883bb9a91d7bd7349166967bb078899debc"
+    },
+    {
+     "path": "STAIR/STAIR/embedding/module_hgat1.py",
+     "bytes": 7162,
+     "sha256": "1b54df196e7bf8145116bf8c974a78c60c3796fff84e19c3dbdf79939ff0c3a8"
+    },
+    {
+     "path": "STAIR/STAIR/embedding/__init__.py",
+     "bytes": 128,
+     "sha256": "437114dcb78a7f2d57b4825c93a572061daca69d52daf42d2623177ee7f2e966"
+    },
+    {
+     "path": "STAIR/STAIR/location/align_fine.py",
+     "bytes": 8023,
+     "sha256": "c7ad92dec4a345a70495ff55843abf17c5b7b6005b83819c10ca839375f4d0fd"
+    },
+    {
+     "path": "STAIR/STAIR/location/align_init.py",
+     "bytes": 12691,
+     "sha256": "3af1dea6ede9f7997aa1bb7e692e33cd559d46f9cc1fd5cbc8bec5d7553f7501"
+    },
+    {
+     "path": "STAIR/STAIR/location/edge_detection.py",
+     "bytes": 9849,
+     "sha256": "6f4a54da13f4c8a4e5d88683995d36acdd9c75ae82bd94c99312df473fe3567f"
+    },
+    {
+     "path": "STAIR/STAIR/location/edge_detection1.py",
+     "bytes": 9587,
+     "sha256": "da75369388439627b90be2875275f3c211ecdfee9949f5185aed57d28d704c1d"
+    },
+    {
+     "path": "STAIR/STAIR/location/transformation.py",
+     "bytes": 2379,
+     "sha256": "cce35141a147db28604837ae86207a46aaf42d3deef82cc056580083bd6f65c1"
+    },
+    {
+     "path": "STAIR/STAIR/location/__init__.py",
+     "bytes": 128,
+     "sha256": "437114dcb78a7f2d57b4825c93a572061daca69d52daf42d2623177ee7f2e966"
+    }
+   ]
+  },
+  "Spateo": {
+   "status": "packed",
+   "commit": "1bd8a35e6e7b0dfc712d76b1c32987dc06652774",
+   "n_files": 257,
+   "bytes": 18346054,
+   "files": [
+    {
+     "path": "Spateo/.gitattributes",
+     "bytes": 144,
+     "sha256": "aa34a845209a1568bec619760cdb88cbbedc880e4e2ccfce07861941e6745a5c"
+    },
+    {
+     "path": "Spateo/.gitignore",
+     "bytes": 718,
+     "sha256": "fb7981d4732782cfd6fd7fdcf734f87f9ab32598220a72ee38a68d62261b8a8a"
+    },
+    {
+     "path": "Spateo/.gitmodules",
+     "bytes": 423,
+     "sha256": "8151ea6cf0ac52bdd85ffb6ca7b5edf3601d37c19531b370a75a486d2539b9cb"
+    },
+    {
+     "path": "Spateo/.pre-commit-config.yaml",
+     "bytes": 236,
+     "sha256": "71a7effa129a34ab91aa635c7ca970a3b1079e19c9677a1b6b613b683898edc6"
+    },
+    {
+     "path": "Spateo/.readthedocs.yaml",
+     "bytes": 259,
+     "sha256": "65868b2aa776152fabfdb2798fd24fb5e754e32d170f29dd7d7df41b56d59ef4"
+    },
+    {
+     "path": "Spateo/3d-requirements.txt",
+     "bytes": 121,
+     "sha256": "f1e73ba2d6c4e9092e52f01230e4ff2d6df1108da34e93f1dd63ec8470e3222d"
+    },
+    {
+     "path": "Spateo/dev-requirements.txt",
+     "bytes": 235,
+     "sha256": "aff6a5edf8c1a44153e58359ba5797a4931ad58613244b29352643b17b747121"
+    },
+    {
+     "path": "Spateo/LICENSE",
+     "bytes": 1319,
+     "sha256": "b09334210e547783eb3c61d8ac4c092665b2641959daae991856f2ba6033dbec"
+    },
+    {
+     "path": "Spateo/Makefile",
+     "bytes": 1038,
+     "sha256": "78a3a41f402006432382a609530e19d78fd6af0b43b8de4d926f000b96df0fd7"
+    },
+    {
+     "path": "Spateo/pyproject.toml",
+     "bytes": 31,
+     "sha256": "d256324a80652a349a8714a59016f219688f8227d26f150615cf00e0002000fb"
+    },
+    {
+     "path": "Spateo/README.md",
+     "bytes": 7684,
+     "sha256": "01458b77e94edcd31c4ac7aba7c62e187a9e4ba2337e4d4ef9d1317874cc113d"
+    },
+    {
+     "path": "Spateo/requirements.txt",
+     "bytes": 1224,
+     "sha256": "06198f23d2c58b8d75f201f5d0f4c272489414e595c045c68f98d3c12b5d19d7"
+    },
+    {
+     "path": "Spateo/SECURITY.md",
+     "bytes": 619,
+     "sha256": "ba9643955bfcb04524a6fe5a8c2929b54abc2e67bb3480ce806e742d506e4dc9"
+    },
+    {
+     "path": "Spateo/setup.cfg",
+     "bytes": 92,
+     "sha256": "c499a303d816108401e1f2812b4c62070c2008161ff981b1ea9893240111e5a6"
+    },
+    {
+     "path": "Spateo/setup.py",
+     "bytes": 1766,
+     "sha256": "f7acda30b4fd501430b26e2e8b9c3226efe4677eb27272afa39bfc2246c70f61"
+    },
+    {
+     "path": "Spateo/win-requirements.txt",
+     "bytes": 690,
+     "sha256": "c1d8e52ae76c9f05dffad6c3bb9dc4240ea752eade4a78380ae7a7f99429d3d0"
+    },
+    {
+     "path": "Spateo/spateo/align.py",
+     "bytes": 579,
+     "sha256": "00594d10766d025ef94b64f0fffc1b112622b6d227f0ba341e38b64242d7c89c"
+    },
+    {
+     "path": "Spateo/spateo/configuration.py",
+     "bytes": 28335,
+     "sha256": "d3fa602d34ea384b143843d39d6da52678ffbc2c97e6e4deb4b7fe76d9a9f38f"
+    },
+    {
+     "path": "Spateo/spateo/cs.py",
+     "bytes": 28,
+     "sha256": "50dfb73e9eeefe3443099df9cb65c8b3b8aba22f3f2e036d4c3c3daa5b0f965c"
+    },
+    {
+     "path": "Spateo/spateo/data_io.py",
+     "bytes": 631,
+     "sha256": "4485a716b723ca4336d33dd141f1c43b02bc8f7746d7e113bc42648fed636fe6"
+    },
+    {
+     "path": "Spateo/spateo/dd.py",
+     "bytes": 28,
+     "sha256": "55717377407f349f1fe1e078f182c7c69e7c971e01e6b6e2958e6d1c9e444a37"
+    },
+    {
+     "path": "Spateo/spateo/errors.py",
+     "bytes": 184,
+     "sha256": "83f72977f90545fe229e2e588eb3bada11d8cb52ec365e02add4f7f7555f3fbd"
+    },
+    {
+     "path": "Spateo/spateo/get_version.py",
+     "bytes": 5841,
+     "sha256": "44dd6163f42b28f2131c3d8da2ebe7811bcea02688eb13860cd6a4f580fed14d"
+    },
+    {
+     "path": "Spateo/spateo/logging.py",
+     "bytes": 102,
+     "sha256": "789f80d67abce77fce75ff4a4f7d8e0dcd51e7fc48732f44684fd9822b5b2934"
+    },
+    {
+     "path": "Spateo/spateo/pl.py",
+     "bytes": 24,
+     "sha256": "472f6916c45d87b630a72be6f5729b4a862482d2571577329bd456bef58a5b26"
+    },
+    {
+     "path": "Spateo/spateo/pp.py",
+     "bytes": 29,
+     "sha256": "5a4e7bd08a6bdf8fcb1ebbd97ad5c2d48856e3d1ccd82fab8168154c89898c09"
+    },
+    {
+     "path": "Spateo/spateo/sample_data.py",
+     "bytes": 16340,
+     "sha256": "2d4790bf4da4a0b5af09710ef9912c0a13426da8dc35ef0ea3645250aeaab289"
+    },
+    {
+     "path": "Spateo/spateo/svg.py",
+     "bytes": 19,
+     "sha256": "b822da1e755db2b467c6c3276fa4281a1de4ebe915bf144b85bed866666fd517"
+    },
+    {
+     "path": "Spateo/spateo/tdr.py",
+     "bytes": 19,
+     "sha256": "ffe089582cd14d8cf57f125ee77661e95e33faa296a8bb37dcbff5835c9d1cc8"
+    },
+    {
+     "path": "Spateo/spateo/tl.py",
+     "bytes": 21,
+     "sha256": "b099ad96b64e9a2bb553d13794b5844d785856a06dd6f0be6c0e3d7596cf5e29"
+    },
+    {
+     "path": "Spateo/spateo/utils.py",
+     "bytes": 1552,
+     "sha256": "cf60ec3adfea85685394a9430e5b0b21b0d3ffb070791328804b32226d3f2a7a"
+    },
+    {
+     "path": "Spateo/spateo/warnings.py",
+     "bytes": 189,
+     "sha256": "92df934dabdbac6da43aea11c74967587b0a4ba700e232ba2947b25e46cb6837"
+    },
+    {
+     "path": "Spateo/spateo/_lazy_loader.py",
+     "bytes": 5040,
+     "sha256": "7d012ad93cb45e96f3984a31e9fde62f5c1bb828de9ad731f8012e7de9972adf"
+    },
+    {
+     "path": "Spateo/spateo/__init__.py",
+     "bytes": 891,
+     "sha256": "18e34918b08ee079f1ab6dd7db078c09024aa0fb8c75b47ab352be662819282f"
+    },
+    {
+     "path": "Spateo/spateo/alignment/deformation.py",
+     "bytes": 8504,
+     "sha256": "a35b87d112787b1a4cf0513ebd31f098c7d14ddfd40bfe6a0216028eee247fc9"
+    },
+    {
+     "path": "Spateo/spateo/alignment/morpho_alignment.py",
+     "bytes": 19943,
+     "sha256": "2ada926c74d2019f75b371274e0104a6f5475f452fbc0368cd530dd53981df7a"
+    },
+    {
+     "path": "Spateo/spateo/alignment/paste_alignment.py",
+     "bytes": 7811,
+     "sha256": "2aab80bf27c96aa3c8f181251dc79ed8c45b1bf91fdd073bcd1bddccfd6c6d07"
+    },
+    {
+     "path": "Spateo/spateo/alignment/transform.py",
+     "bytes": 10240,
+     "sha256": "a24e1d3d32491f6825d37b09f7cd7954b9dba91889d834310d8292a2b2fbe59c"
+    },
+    {
+     "path": "Spateo/spateo/alignment/utils.py",
+     "bytes": 19867,
+     "sha256": "a7d9d285d0041b01e640ae369714d8caacc7c2e87dbfa092a49d3b27e312e440"
+    },
+    {
+     "path": "Spateo/spateo/alignment/__init__.py",
+     "bytes": 789,
+     "sha256": "aa771631a8ed8736bac5e3d30f41ceb7d7978c71cb11f4db0ccde3c3887db27a"
+    },
+    {
+     "path": "Spateo/spateo/alignment/methods/backend.py",
+     "bytes": 50538,
+     "sha256": "f2d48c2cb1625a4482bcfd9ecdd545a3074f9ab97031fedb3dd72de5077c477d"
+    },
+    {
+     "path": "Spateo/spateo/alignment/methods/backend_ot.py",
+     "bytes": 96744,
+     "sha256": "82785f69087f8cde2325b7a9ccc1b2459e96c84722f947877ea7fc3a2cce6791"
+    },
+    {
+     "path": "Spateo/spateo/alignment/methods/deprecated_morpho.py",
+     "bytes": 53279,
+     "sha256": "c79a909ee65048b4af4a1a9f5eb55856656cb3f702589823e9263f977d2a445b"
+    },
+    {
+     "path": "Spateo/spateo/alignment/methods/deprecated_morpho_sparse.py",
+     "bytes": 27885,
+     "sha256": "6ba6bb134d3ef006dd80195e7ac877660e7fe01c2896374b2b042fc9e442fe96"
+    },
+    {
+     "path": "Spateo/spateo/alignment/methods/deprecated_morpho_sparse_utils.py",
+     "bytes": 17965,
+     "sha256": "2fd1d51ae635752da626d6e6c83ba0c406abd801289bbc3b81271dbd7edb436c"
+    },
+    {
+     "path": "Spateo/spateo/alignment/methods/deprecated_utils.py",
+     "bytes": 107504,
+     "sha256": "97f0ac5e8a07b9f1c706cb6a85bc63b656f023497da611567eb1204dfe0ff1a6"
+    },
+    {
+     "path": "Spateo/spateo/alignment/methods/mesh_correction_utils.py",
+     "bytes": 18960,
+     "sha256": "2435ae1eeae48a2e0d5014e2df71187af8ea4f9a3de72b206f6c2991a270b5c5"
+    },
+    {
+     "path": "Spateo/spateo/alignment/methods/morpho_class.py",
+     "bytes": 66070,
+     "sha256": "94d2456bea3c2d9c8044ccc22ff8a7f8d1d10c6c8ab8782b25d5dacce2f39cdc"
+    },
+    {
+     "path": "Spateo/spateo/alignment/methods/morpho_mesh_correction.py",
+     "bytes": 16136,
+     "sha256": "90a62c7769507fa15507e2f6410de41dba0453984e2238c1a35b55f4e881a8d3"
+    },
+    {
+     "path": "Spateo/spateo/alignment/methods/paste.py",
+     "bytes": 12913,
+     "sha256": "814e48d0c8bfccdc5d179e4feeae69591b7abd114ff12b4b856a2807be494477"
+    },
+    {
+     "path": "Spateo/spateo/alignment/methods/sampling.py",
+     "bytes": 10064,
+     "sha256": "22a68909d85436cbe8d3c52b72516c48309b293e16e05c7bad9a1de1330a6f86"
+    },
+    {
+     "path": "Spateo/spateo/alignment/methods/utils.py",
+     "bytes": 53983,
+     "sha256": "8dd22b4e042838764e2fc7812fb844d971e4e51cdaccf21bc6d8432f6db16a5e"
+    },
+    {
+     "path": "Spateo/spateo/alignment/methods/__init__.py",
+     "bytes": 985,
+     "sha256": "1eb5916bfb7f04e8c3e67951ad14a0139eb604206b60235b95aa5969bb48331b"
+    },
+    {
+     "path": "Spateo/spateo/digitization/borderline.py",
+     "bytes": 8573,
+     "sha256": "6004f94977ea0f5d251bff03593df6e0e759ee39c1f74f0073c81469a1f8ba2c"
+    },
+    {
+     "path": "Spateo/spateo/digitization/boundary_old.py",
+     "bytes": 4515,
+     "sha256": "c2ae906a376e5f366201836fd2dc5fc16ae200540efb245d03cd873cc0f20221"
+    },
+    {
+     "path": "Spateo/spateo/digitization/contour.py",
+     "bytes": 10290,
+     "sha256": "ee30a6957e0b0f24873bd2efc10a45b0e3cccacf4cbd2f63e12434f0a04f1dd5"
+    },
+    {
+     "path": "Spateo/spateo/digitization/grid.py",
+     "bytes": 8515,
+     "sha256": "e378d24d5da8df3574d133d8028cce1d388387860af654123d7b761c1eda02b8"
+    },
+    {
+     "path": "Spateo/spateo/digitization/utils.py",
+     "bytes": 22868,
+     "sha256": "6202498f017ca4c533e31533c9b3ac9613892169fa40a12721d7f936fda9d919"
+    },
+    {
+     "path": "Spateo/spateo/digitization/utils_old.py",
+     "bytes": 13103,
+     "sha256": "deaefc9e2f1afa89a853825f1abd9270bb3e29809f32bdf2edbbf1cda2767d1d"
+    },
+    {
+     "path": "Spateo/spateo/digitization/__init__.py",
+     "bytes": 310,
+     "sha256": "4d705533d953c9c94608d552be384391946563388a3cba7f14f5c1734d7106d4"
+    },
+    {
+     "path": "Spateo/spateo/external/lack.py",
+     "bytes": 13560,
+     "sha256": "d34385e300d341357457ebd29e2cdc78850bfc3c3f851e9d2abd5e4ef98d2490"
+    },
+    {
+     "path": "Spateo/spateo/external/__init__.py",
+     "bytes": 3102,
+     "sha256": "543bde516e5bd66680ffe77b8c5929cd3c19f78927177914450a78dfb17a2a62"
+    },
+    {
+     "path": "Spateo/spateo/external/CAST/CAST_Mark.py",
+     "bytes": 4371,
+     "sha256": "6fcf8d429e8f8fdf8918f5ab0709ebf3d6db0c3d2e3fd2d1f4b9b84d330afd1e"
+    },
+    {
+     "path": "Spateo/spateo/external/CAST/CAST_Projection.py",
+     "bytes": 22428,
+     "sha256": "2958d909df11ba03fa6f516af5de6a029438f22ed350a7688d0578e8ae7e1816"
+    },
+    {
+     "path": "Spateo/spateo/external/CAST/CAST_Stack.py",
+     "bytes": 36654,
+     "sha256": "02b5ccd46f455c6fe33969734bb2420b3b2f4768aeaf21e94fff560fc64a85cc"
+    },
+    {
+     "path": "Spateo/spateo/external/CAST/main.py",
+     "bytes": 16371,
+     "sha256": "e9218b30ea85308812176cc274da685aac95a0dad6511a51d7166704aacbc253"
+    },
+    {
+     "path": "Spateo/spateo/external/CAST/utils.py",
+     "bytes": 20623,
+     "sha256": "d1e487e8a04094647016402f0e3a87b24fc230d30e8d09b9b098fbe4ce9117f9"
+    },
+    {
+     "path": "Spateo/spateo/external/CAST/visualize.py",
+     "bytes": 9699,
+     "sha256": "89ce4cb48f53bb73c1f3f67214867c1ddd00e3514571a0ea53512ba6dcbe7f06"
+    },
+    {
+     "path": "Spateo/spateo/external/CAST/__init__.py",
+     "bytes": 229,
+     "sha256": "01d964ff32ac508665616b86171bc2d820adec90f6e366f0e9db6aa7afcb5dad"
+    },
+    {
+     "path": "Spateo/spateo/external/CAST/model/aug.py",
+     "bytes": 1799,
+     "sha256": "724b3500b32484ee32b1e8aea86afdf2db910513a1913e58a6e66733f3faf3dc"
+    },
+    {
+     "path": "Spateo/spateo/external/CAST/model/model_GCNII.py",
+     "bytes": 4617,
+     "sha256": "f86a5de3af0173929512e1ecdde7cf24e3e8605ad84e89abfceb3ab9ac1f820c"
+    },
+    {
+     "path": "Spateo/spateo/external/CAST/model/__init__.py",
+     "bytes": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "Spateo/spateo/external/MERFISHVI/multimodal_spatial_vae.py",
+     "bytes": 33951,
+     "sha256": "958f08447a8e5f244d35e048f49fefe1fc8b36c919b7d79700cfdbfa413b2697"
+    },
+    {
+     "path": "Spateo/spateo/external/MERFISHVI/scvi_spatial_module.py",
+     "bytes": 40542,
+     "sha256": "4096b3ecd7a226669108082efc0e9e3ce0264d94354b33a56b833c19478a44f5"
+    },
+    {
+     "path": "Spateo/spateo/external/MERFISHVI/_model.py",
+     "bytes": 34095,
+     "sha256": "c128402e7fb0618c1654eb5484123ce635a00ede60157e8c5db1ca5661c283e8"
+    },
+    {
+     "path": "Spateo/spateo/external/MERFISHVI/_module.py",
+     "bytes": 44366,
+     "sha256": "394283dfaf13a07cc2d1d90454ca2f105f26401eb75ac5574ba31fc5c82c4904"
+    },
+    {
+     "path": "Spateo/spateo/external/MERFISHVI/__init__.py",
+     "bytes": 90,
+     "sha256": "bb8c5bba67166ec5f0ab0fbe73c40783de341eb622bedfcdb0c39fd8f098a603"
+    },
+    {
+     "path": "Spateo/spateo/external/STAGATE_pyG/gat_conv.py",
+     "bytes": 9289,
+     "sha256": "105a5c068bdb454aec506e40fcb94e51d187b09f62db09b99fc1f3d4780f841e"
+    },
+    {
+     "path": "Spateo/spateo/external/STAGATE_pyG/STAGATE.py",
+     "bytes": 1481,
+     "sha256": "3b992ed1e26338f1ace407812d708239e8a1b4c21fcf6c3dcaedc879d44ea044"
+    },
+    {
+     "path": "Spateo/spateo/external/STAGATE_pyG/Train_STAGATE.py",
+     "bytes": 3102,
+     "sha256": "cf47cdd6ffec5c0f52fcf0764ed2dc36099be8a493810e6d5138b30341482a60"
+    },
+    {
+     "path": "Spateo/spateo/external/STAGATE_pyG/utils.py",
+     "bytes": 9876,
+     "sha256": "bdea20708711a44caf6fbdf30f03415bd5887ca3ea856c24e5aec21a12f37b14"
+    },
+    {
+     "path": "Spateo/spateo/external/STAGATE_pyG/__init__.py",
+     "bytes": 409,
+     "sha256": "4154cc7e821a19ac3b8e4263f9b4c2801296f1c7e845765a8895042be9af0fca"
+    },
+    {
+     "path": "Spateo/spateo/io/bbs.py",
+     "bytes": 6255,
+     "sha256": "608b3cc8501baa41ec30f4ed93333bad6b5caa27fafbd30da13e05b1bda0670f"
+    },
+    {
+     "path": "Spateo/spateo/io/bgi.py",
+     "bytes": 17809,
+     "sha256": "b9d8fa0a7bcb83fd85a24a1dbc9078af4b4a2914c2c45b33a79eed8ae46f78a1"
+    },
+    {
+     "path": "Spateo/spateo/io/image.py",
+     "bytes": 1207,
+     "sha256": "bfcdf0483ff8d190cc757fa379d9113fa3994ef852010c35e7ac817d046660b8"
+    },
+    {
+     "path": "Spateo/spateo/io/image_utils.py",
+     "bytes": 1627,
+     "sha256": "ca9e9190db9d782bb2bb4b9dff04226f8f10866e296d215963c76eee26e05775"
+    },
+    {
+     "path": "Spateo/spateo/io/merfish.py",
+     "bytes": 1875,
+     "sha256": "7a4fb09e52f2f4ee6e7d0b7bb86bfe08467b756e9b81304bef988483d242ff05"
+    },
+    {
+     "path": "Spateo/spateo/io/nanostring.py",
+     "bytes": 11790,
+     "sha256": "a6a1213f0da1328a94cfde9dec98d376aee779872ff44a4d3bd491958e0ff30b"
+    },
+    {
+     "path": "Spateo/spateo/io/seqfish.py",
+     "bytes": 3997,
+     "sha256": "60dbbce9c28a3560738f514a5781a4f63f031aa9c4e973ae0149653e16a43eda"
+    },
+    {
+     "path": "Spateo/spateo/io/seqscope.py",
+     "bytes": 4760,
+     "sha256": "f8aaa6dec9b485c1bbd75c5eaae7649c969866d892fc19cd19ffc1aee98d4abf"
+    },
+    {
+     "path": "Spateo/spateo/io/slideseq.py",
+     "bytes": 4664,
+     "sha256": "4e4a1cd077590cfbe5580c91d4f787c2f75f5ca688bfafdfd88b3b01737f699e"
+    },
+    {
+     "path": "Spateo/spateo/io/starmap.py",
+     "bytes": 2790,
+     "sha256": "9b915b84406ba3449dee4df857288e559343616b4257a34af44d928a590cba5c"
+    },
+    {
+     "path": "Spateo/spateo/io/tenx.py",
+     "bytes": 3115,
+     "sha256": "4b13873a07805c3a9faaf1e72c4c54c122969963a80dbf1b48c5e8a07244384e"
+    },
+    {
+     "path": "Spateo/spateo/io/utils.py",
+     "bytes": 8871,
+     "sha256": "e67069473fa7c3aaf763230d326c11883c735b7ad878c2a0d901e88734e93fc7"
+    },
+    {
+     "path": "Spateo/spateo/io/__init__.py",
+     "bytes": 241,
+     "sha256": "e7db2bfa9164628f0c2f57b9f2efef1943020ba8c90b9f5356695fc6e0cc4f9c"
+    },
+    {
+     "path": "Spateo/spateo/plotting/__init__.py",
+     "bytes": 109,
+     "sha256": "ea0e6a0178986772b737690c79fa30574eebcf7628c36fdcb25c1403682e05ce"
+    },
+    {
+     "path": "Spateo/spateo/plotting/interactive/agg.py",
+     "bytes": 8433,
+     "sha256": "0f94f07a9adb0c51b4953db059aae7d9f47fa0cd40286085cec7ca1cc23e9757"
+    },
+    {
+     "path": "Spateo/spateo/plotting/interactive/__init__.py",
+     "bytes": 58,
+     "sha256": "53ef23b3bff8bbd99db76ad5a8122f1ab3d507a74724a8a9cb0353f53a720379"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/agg.py",
+     "bytes": 14670,
+     "sha256": "e278fcd529cdc9cbde5263ab6da17e3b213ac5a33ec67cd6917c3c4344d87e7f"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/align.py",
+     "bytes": 59059,
+     "sha256": "7824d17f7dda8f2c676f2d7fe62e78620c23845e5046dc595c9c16382a369c05"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/bbs.py",
+     "bytes": 6875,
+     "sha256": "22fc96f624bacd6b0c2db6285ad9eb772208ce8b443f0e0cf3334d4363254aa0"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/colorlabel.py",
+     "bytes": 8387,
+     "sha256": "2f407d92c3e350962c86cdbcc82435147b6f31de0fe756b5bb60f4c271b0fcf0"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/contour.py",
+     "bytes": 2331,
+     "sha256": "c3a056a8e85339a6ceee2622d77bba0c23ee23dce015c221bbb0a42034ef37e1"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/dotplot.py",
+     "bytes": 83030,
+     "sha256": "c5fdeee43020b2460e5c7a8d553e6207845dde72555f0afd87bd428ac0090748"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/geo.py",
+     "bytes": 10986,
+     "sha256": "26e76277630c9fe55a19e835c739cad91a4c356c63e73cf71a4894042eb91199"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/glm.py",
+     "bytes": 9955,
+     "sha256": "87777fb7f000a0f736f91251a515785ca77fca070fe151c75ff00b2b08cf67bb"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/interactions.py",
+     "bytes": 31258,
+     "sha256": "58a591d13a6e3da01cb2010a559a4297cf0eca89180ac72c5f3fc73fccbacc74"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/lisa.py",
+     "bytes": 2954,
+     "sha256": "dfdaafc6f593f3d99d77bb0a0ec93dc958b746c1eb8cd9181c60ffcc705e00c7"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/networks.py",
+     "bytes": 22144,
+     "sha256": "91cfa2502f61a348573d11451e0d583d94f853723de60978b43636bcf0538af6"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/polarity.py",
+     "bytes": 2072,
+     "sha256": "7fe4fbdaa9b6e0bb308578108879f114ba10d482c365240b43ac7efd366b84f6"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/position.py",
+     "bytes": 284,
+     "sha256": "23afab428f494c857d71f5525ba2a859451e47ff04b969877159612ab1585170"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/scatters.py",
+     "bytes": 47698,
+     "sha256": "d37f0e183715f42f4b08e1fa2ae81a8fffba03cbcd2c16f87b9f6d7cf6b6ad4c"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/space.py",
+     "bytes": 19061,
+     "sha256": "51b7e52288c531a28b50e29fc7781d6ca0b7ad48256f3f2b9105ebc4205c2ed3"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/utils.py",
+     "bytes": 70345,
+     "sha256": "1d98fecbbd726099c455599809d0f67dfec826f48e65d3c35e2affb49229204e"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/__init__.py",
+     "bytes": 934,
+     "sha256": "000dedf828115a009d8a4bede9aa9f007e01044fc35eb8175ef6feaa2aeae818"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/three_d_plot/align_plots.py",
+     "bytes": 18023,
+     "sha256": "ee90a13bd191681bcdb6fbc2bc61c9c3653d7307277893cf31285a4e5ee249a6"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/three_d_plot/backbone_plots.py",
+     "bytes": 9692,
+     "sha256": "da436788373723055bc7f5eda06fd92c1427127f8a7ac216fbfd37edf7aa14e2"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/three_d_plot/morphometrics_plots.py",
+     "bytes": 39035,
+     "sha256": "86bc93b0bbd64a625a9e511a74ddfbb6c752cc4761db078121cbaf171c9701e9"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/three_d_plot/pairwise_align_plots.py",
+     "bytes": 37631,
+     "sha256": "d6dbe00693b92d203371bb4c48463b2eae0c47be77501abf54a9460521eef69f"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/three_d_plot/three_dims_plots.py",
+     "bytes": 56404,
+     "sha256": "8d2621c3ad0e758dd433150587fb5b66ad198a749691c1030110cce8ad7433c5"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/three_d_plot/three_dims_plotter.py",
+     "bytes": 26291,
+     "sha256": "50decc5b2b2718bb8c972fb352fcae1adc02ae18b5533b4c775c42f7172fb741"
+    },
+    {
+     "path": "Spateo/spateo/plotting/static/three_d_plot/__init__.py",
+     "bytes": 460,
+     "sha256": "6637474eb1cb36ecd51acc80108889072c1c35fa8ea709d7154b6fb7bea2eb40"
+    },
+    {
+     "path": "Spateo/spateo/preprocessing/aggregate.py",
+     "bytes": 1679,
+     "sha256": "d63370c7f31d3c80980c6ff8bac7f07633c0767a6b75ae651afe45ed5a9bb304"
+    },
+    {
+     "path": "Spateo/spateo/preprocessing/auxseg.py",
+     "bytes": 7210,
+     "sha256": "a7c1daae2c5999227f3e3176b495c5ffa0d3184352a73f25b2d69626a47c1f6d"
+    },
+    {
+     "path": "Spateo/spateo/preprocessing/filter.py",
+     "bytes": 6643,
+     "sha256": "9ffa8ef773c2e745b8f364154e574a13f750741b00b61dcbc640a2d6fca68f8b"
+    },
+    {
+     "path": "Spateo/spateo/preprocessing/image.py",
+     "bytes": 2148,
+     "sha256": "bcd99dedc0327db50e256beb0a108b07bd66555ae09e66038b29429e3fbc9a8e"
+    },
+    {
+     "path": "Spateo/spateo/preprocessing/normalize.py",
+     "bytes": 27970,
+     "sha256": "1c2e0447945c670a279fbc70475a3ea754baa60202a71f3e59a5ca30f3b1de81"
+    },
+    {
+     "path": "Spateo/spateo/preprocessing/transform.py",
+     "bytes": 10871,
+     "sha256": "8530dae516a05db3b4e38879cc5de9ce72653a39ab0733d2e46cff54b22176a6"
+    },
+    {
+     "path": "Spateo/spateo/preprocessing/_fast_utils.py",
+     "bytes": 3354,
+     "sha256": "fe33cecd325066d5cde608a31e2a07d466eda75a649e155f4061d2388e736dc9"
+    },
+    {
+     "path": "Spateo/spateo/preprocessing/__init__.py",
+     "bytes": 130,
+     "sha256": "93049276c0e3f25c2c763904a85e1c2115f6f735c4ff402b77cc980c776af842"
+    },
+    {
+     "path": "Spateo/spateo/segmentation/align.py",
+     "bytes": 9315,
+     "sha256": "93063beafc945160f48e7551c709bef2f2c4593bc27b643011260dcbc978281f"
+    },
+    {
+     "path": "Spateo/spateo/segmentation/benchmark.py",
+     "bytes": 6962,
+     "sha256": "b5ad5b55067d2b5bc3ebf82e8d9eaac3e56a5d141be8c672316e1960f877c940"
+    },
+    {
+     "path": "Spateo/spateo/segmentation/bp.py",
+     "bytes": 5487,
+     "sha256": "914a2c9508577b51d33c665bce8ef8e130717835856fe4d6955a1cdc9725f706"
+    },
+    {
+     "path": "Spateo/spateo/segmentation/density.py",
+     "bytes": 10231,
+     "sha256": "cdca775a608c8c9ada8dfafd4a04b52f71f8172caea7df5fe53c89414f79ed8f"
+    },
+    {
+     "path": "Spateo/spateo/segmentation/em.py",
+     "bytes": 11819,
+     "sha256": "01b386bd5cdb378402a1ed1471358fa363aca8cc0a3e046ccf37d3a3871fc23c"
+    },
+    {
+     "path": "Spateo/spateo/segmentation/icell.py",
+     "bytes": 18114,
+     "sha256": "7d83ac30e13dacf61bbf3cbacd5aceeb177e829f9551925e31224997ea2f846c"
+    },
+    {
+     "path": "Spateo/spateo/segmentation/label.py",
+     "bytes": 22559,
+     "sha256": "155c9eecb1711fbf82a46648a935db62e9a0b348e1e06ee2d802815a325ee11b"
+    },
+    {
+     "path": "Spateo/spateo/segmentation/moran.py",
+     "bytes": 6258,
+     "sha256": "808fc1c7f8ebad635b10adf722d89629fb9ee7f364ee2006e04579c575a688c2"
+    },
+    {
+     "path": "Spateo/spateo/segmentation/qc.py",
+     "bytes": 6922,
+     "sha256": "4bcb3ef443a9b9a7711d154062ef54d259ce32058323ec42730df22d445c2ebb"
+    },
+    {
+     "path": "Spateo/spateo/segmentation/simulation.py",
+     "bytes": 5895,
+     "sha256": "32a652a96edaccbdc54fc56fd26d8d00b8278805881a8188a6147d960a80730f"
+    },
+    {
+     "path": "Spateo/spateo/segmentation/utils.py",
+     "bytes": 12553,
+     "sha256": "ebaafe82f702d361fd3db135ec40bf488162ba0ab4f2e729c6b808414daf9f89"
+    },
+    {
+     "path": "Spateo/spateo/segmentation/vi.py",
+     "bytes": 10281,
+     "sha256": "52d20a8c5babfd930e70cc3920fbc4d34a8b94d50a67e455f7f3a683ede84362"
+    },
+    {
+     "path": "Spateo/spateo/segmentation/__init__.py",
+     "bytes": 838,
+     "sha256": "f9c422f73fcd3132a39ea91845331adcc89895918321fedf7e174477bcafa5c9"
+    },
+    {
+     "path": "Spateo/spateo/segmentation/external/cellpose.py",
+     "bytes": 4539,
+     "sha256": "45c3abc44eca428e9bbc407ee506587eafaa33fbe07d7f59c6eae3dca0244c66"
+    },
+    {
+     "path": "Spateo/spateo/segmentation/external/deepcell.py",
+     "bytes": 2712,
+     "sha256": "e08788bbeabe36d261066dcaf68685d846342db62e5a2f5410b6b4486636e1d7"
+    },
+    {
+     "path": "Spateo/spateo/segmentation/external/stardist.py",
+     "bytes": 7839,
+     "sha256": "c8c69ba729a6a93947d3b90ab8e2308dd949126d900159d9f61091a8b20e0012"
+    },
+    {
+     "path": "Spateo/spateo/segmentation/external/__init__.py",
+     "bytes": 43,
+     "sha256": "f350a4c499c0fa1e31ff65f372a3a1ce23a034121888095a2bfc7e55a64877e8"
+    },
+    {
+     "path": "Spateo/spateo/segmentation/simulation_evaluation/allocate_cell.py",
+     "bytes": 6417,
+     "sha256": "9e75fef40eae21e76f7c0550aad7f7f9722f68640ba63db67c0a24cc6b71bd72"
+    },
+    {
+     "path": "Spateo/spateo/segmentation/simulation_evaluation/evaluation.py",
+     "bytes": 1329,
+     "sha256": "f275e7b7c05b93f0c895231874b828bcfc7b96b7b46f5966d9f4048e829b6f40"
+    },
+    {
+     "path": "Spateo/spateo/segmentation/simulation_evaluation/prepare.py",
+     "bytes": 4269,
+     "sha256": "18613eef6d11cc83d288a794b3065c704146c0b59ffffb97ef357f9b6bef2ec2"
+    },
+    {
+     "path": "Spateo/spateo/segmentation/simulation_evaluation/__init__.py",
+     "bytes": 274,
+     "sha256": "2ce1f3783f662839f6819a6d3fdb6a33aa69d8419fb937b8fc3cc8ca43992f4d"
+    },
+    {
+     "path": "Spateo/spateo/svg/get_svg.py",
+     "bytes": 22715,
+     "sha256": "8dcb7f970d7e13f2816a36c89355d0b2957464778dd61babaf784b648db1cd58"
+    },
+    {
+     "path": "Spateo/spateo/svg/get_svg_between_slice.py",
+     "bytes": 5143,
+     "sha256": "dff11edd2d85a2dc7d686885adc692642643ea39ef98507f2a8d1df54c34c87f"
+    },
+    {
+     "path": "Spateo/spateo/svg/utils.py",
+     "bytes": 9704,
+     "sha256": "db44c74dabfcef66b734271a47d642a49c62dd385f6a6b60081a29d1687a898c"
+    },
+    {
+     "path": "Spateo/spateo/svg/__init__.py",
+     "bytes": 81,
+     "sha256": "2ed79cfd2e7c684d509574619048468d9e028e0091b2ef3a96055e4eda02bd7a"
+    },
+    {
+     "path": "Spateo/spateo/tdr/__init__.py",
+     "bytes": 201,
+     "sha256": "76e206b00d872ff2e69bb8c71611442632006ff507a1029770041b9b689a9fbb"
+    },
+    {
+     "path": "Spateo/spateo/tdr/interpolations/interpolation_dl.py",
+     "bytes": 4275,
+     "sha256": "25d39bdff884e6531f18d912c64cd0cff0052cc3f6fed679c2d20a5b91dd066a"
+    },
+    {
+     "path": "Spateo/spateo/tdr/interpolations/interpolation_gp.py",
+     "bytes": 10449,
+     "sha256": "15d918b114392e5e203b7aa436cde10420da737865fa4012ff41e91103ee7ffb"
+    },
+    {
+     "path": "Spateo/spateo/tdr/interpolations/interpolation_sparseVFC.py",
+     "bytes": 3401,
+     "sha256": "91d060beb649603d484287d9bacd52fd0648486a7d55b49ada9ac5a44937ce40"
+    },
+    {
+     "path": "Spateo/spateo/tdr/interpolations/interpolation_vtk.py",
+     "bytes": 6652,
+     "sha256": "a51828edc2f7a575be9cb65e7f464992c96e8e7ca358e029a8d7508073af869b"
+    },
+    {
+     "path": "Spateo/spateo/tdr/interpolations/utils.py",
+     "bytes": 2229,
+     "sha256": "c37ee95c8513402f4b6315113c0287266b4a7fbe0dc5ff04320bb51a9b00feb0"
+    },
+    {
+     "path": "Spateo/spateo/tdr/interpolations/__init__.py",
+     "bytes": 235,
+     "sha256": "4cc066da99fbdd0397b51afd3e68428fb60cfdc7e2581ee17b6c663b0cb9a752"
+    },
+    {
+     "path": "Spateo/spateo/tdr/interpolations/interpolation_deeplearn/deep_interpolation.py",
+     "bytes": 19785,
+     "sha256": "b9bc606edac2bee01dd538f14e5992d2ae161354dba0c18755426c31dbe74049"
+    },
+    {
+     "path": "Spateo/spateo/tdr/interpolations/interpolation_deeplearn/interpolation_nn.py",
+     "bytes": 7800,
+     "sha256": "da47f990357818787095922642fb7e2b97f79f8a6a9ed99567dfdb76c48160a2"
+    },
+    {
+     "path": "Spateo/spateo/tdr/interpolations/interpolation_deeplearn/nn_losses.py",
+     "bytes": 1261,
+     "sha256": "2bb66ee3cb11a34fb1993a4bef5d7ed344a66723bd76097457f2f155b0f4418e"
+    },
+    {
+     "path": "Spateo/spateo/tdr/interpolations/interpolation_deeplearn/__init__.py",
+     "bytes": 94,
+     "sha256": "20e92d4766fe89076f321e5a18b962978587b030013ed0ed6eb1faff138a8918"
+    },
+    {
+     "path": "Spateo/spateo/tdr/interpolations/interpolation_gaussianprocess/gp_models.py",
+     "bytes": 1324,
+     "sha256": "4a970d5642d74be64ff0ec8b2062528b49524bc2bc1f0de6cd26fbafbddf559b"
+    },
+    {
+     "path": "Spateo/spateo/tdr/interpolations/interpolation_gaussianprocess/gp_train.py",
+     "bytes": 1643,
+     "sha256": "6324e6bbbdf852a1ad5b9f245a485edac48381c9962c49a801f05ccf2dd6b67f"
+    },
+    {
+     "path": "Spateo/spateo/tdr/interpolations/interpolation_gaussianprocess/__init__.py",
+     "bytes": 84,
+     "sha256": "9dd0d58b77ea0df2f7b059292b010ee31c74de15a9adee804a930b37f844d9f1"
+    },
+    {
+     "path": "Spateo/spateo/tdr/models/__init__.py",
+     "bytes": 915,
+     "sha256": "7a16af91f9b2109cb6470d299a0973d43f189f4555d1991e843e893e01449b54"
+    },
+    {
+     "path": "Spateo/spateo/tdr/models/models_backbone/backbone.py",
+     "bytes": 9114,
+     "sha256": "f6b69e052e5440ed953876d921786a8603beec98f10603cf74b480415944ca26"
+    },
+    {
+     "path": "Spateo/spateo/tdr/models/models_backbone/backbone_methods.py",
+     "bytes": 13616,
+     "sha256": "311d3469c9146f37489224731f9a4d77d50af7101be931fd0f4c96b8ec2e3d84"
+    },
+    {
+     "path": "Spateo/spateo/tdr/models/models_backbone/backbone_utils.py",
+     "bytes": 3845,
+     "sha256": "13767fe518580d0816f04d9ac166b5a1c5b374735a0fb15fbeec4fbb4874ed55"
+    },
+    {
+     "path": "Spateo/spateo/tdr/models/models_backbone/__init__.py",
+     "bytes": 228,
+     "sha256": "cd658fb790c4371210c2d22eb1216796aefa6822bca29c8df32fbf034c1ec089"
+    },
+    {
+     "path": "Spateo/spateo/tdr/models/models_individual/mesh.py",
+     "bytes": 11227,
+     "sha256": "c24e2d2201bfe0a92faf1e4066b705be713be3850117ae91623d7c7b8beb520d"
+    },
+    {
+     "path": "Spateo/spateo/tdr/models/models_individual/mesh_methods.py",
+     "bytes": 15275,
+     "sha256": "1dd0ead7338df143903178c7357ddd81cdd1cda2d3c4591b7509c613a7fc76fa"
+    },
+    {
+     "path": "Spateo/spateo/tdr/models/models_individual/mesh_utils.py",
+     "bytes": 5718,
+     "sha256": "3069e498be9e6c295b36a999d8b2e153991cc1c19528c6cc69b374defb431317"
+    },
+    {
+     "path": "Spateo/spateo/tdr/models/models_individual/point_clouds.py",
+     "bytes": 3471,
+     "sha256": "c4610747f795f0346b41920f937aada85803d9cc0e16c9d931423b4f7b311207"
+    },
+    {
+     "path": "Spateo/spateo/tdr/models/models_individual/voxel.py",
+     "bytes": 3686,
+     "sha256": "2d5e3eeb421d6c0a6cb5c4f9f890ac5927872f789f2a0060419dc05a21e7bb29"
+    },
+    {
+     "path": "Spateo/spateo/tdr/models/models_individual/__init__.py",
+     "bytes": 138,
+     "sha256": "ce278f8cd8424765f3b42e14aead8cce2e836782bf7e7994090a76e997900d4e"
+    },
+    {
+     "path": "Spateo/spateo/tdr/models/models_migration/arrow_model.py",
+     "bytes": 6797,
+     "sha256": "dc54171268155ce05eea7664d4492fa3a482c7c36c4145fe47f86a0cfc7b08ef"
+    },
+    {
+     "path": "Spateo/spateo/tdr/models/models_migration/line_model.py",
+     "bytes": 6121,
+     "sha256": "a4f0dc132c7b0d5cc6443093f4e56d571e230a99a25f7371ef006caa88abdf1b"
+    },
+    {
+     "path": "Spateo/spateo/tdr/models/models_migration/morphofield_model.py",
+     "bytes": 10040,
+     "sha256": "b7f93ad0438c3f99ab1d760971e73015c7ce2be80d47068184ca0a0f711d9a92"
+    },
+    {
+     "path": "Spateo/spateo/tdr/models/models_migration/morphopath_model.py",
+     "bytes": 14047,
+     "sha256": "1d0c3be233d30b500fd2688675d3674ebdba2473c9a942d9a6e42a620ec09ee8"
+    },
+    {
+     "path": "Spateo/spateo/tdr/models/models_migration/__init__.py",
+     "bytes": 487,
+     "sha256": "3ca369fe34f93eb625f157d1e5c64b4b9d3bebeb9263059def134c700a5803c5"
+    },
+    {
+     "path": "Spateo/spateo/tdr/models/utilities/io.py",
+     "bytes": 1978,
+     "sha256": "c857de71699726638ed57422664b85dcfc53f6578f7b15af0153d11e575f32f1"
+    },
+    {
+     "path": "Spateo/spateo/tdr/models/utilities/label_utils.py",
+     "bytes": 4596,
+     "sha256": "398d39ac62396b659041bdbff594868b439168136a05b72ef3b2dfbed0112238"
+    },
+    {
+     "path": "Spateo/spateo/tdr/models/utilities/model_utils.py",
+     "bytes": 8801,
+     "sha256": "8458622ac1da984caab348d1a8ad28dd481cc165d8c4b3b211484fa9a25bc516"
+    },
+    {
+     "path": "Spateo/spateo/tdr/models/utilities/__init__.py",
+     "bytes": 263,
+     "sha256": "31079a3753eb595b86f39ad00639b72e5695ce9cf36486bf9914174d2e17c1e2"
+    },
+    {
+     "path": "Spateo/spateo/tdr/morphometrics/gene_similarity.py",
+     "bytes": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "Spateo/spateo/tdr/morphometrics/morphology.py",
+     "bytes": 4492,
+     "sha256": "e27813c14e99f7c3c7e6a3d3e712d87eaa7cfc8b9420fd65ddd6795ddaea4df6"
+    },
+    {
+     "path": "Spateo/spateo/tdr/morphometrics/shape_similarity.py",
+     "bytes": 8929,
+     "sha256": "845605aa229100b140873c4e7194d1407dddf4ca3760cc746d7d15efba040ce7"
+    },
+    {
+     "path": "Spateo/spateo/tdr/morphometrics/__init__.py",
+     "bytes": 434,
+     "sha256": "6c9245e11be326826d0ecb88e08324390cfec163a22c2fc834918eb2e5eb1d87"
+    },
+    {
+     "path": "Spateo/spateo/tdr/morphometrics/morphofield/gaussian_process.py",
+     "bytes": 10075,
+     "sha256": "9eba8c3ed4bf1e366d373ed46df74676270a454d324f5e7e8f26057d539dc82b"
+    },
+    {
+     "path": "Spateo/spateo/tdr/morphometrics/morphofield/sparsevfc.py",
+     "bytes": 15140,
+     "sha256": "bcaf9af8675529e124ad76d3799356d1cf863bd69af1feefbe4e404d978a395b"
+    },
+    {
+     "path": "Spateo/spateo/tdr/morphometrics/morphofield/trajectory.py",
+     "bytes": 5610,
+     "sha256": "2d13a7247aad61e0e798b4c767fb1ddc3adee382bdacc03b8f318a6d82afcb7c"
+    },
+    {
+     "path": "Spateo/spateo/tdr/morphometrics/morphofield/__init__.py",
+     "bytes": 142,
+     "sha256": "37c66747b55e2a7019567e59fd834f57fe44df2b48a99d9e66c7eb9977e889ad"
+    },
+    {
+     "path": "Spateo/spateo/tdr/morphometrics/morphofield_dg/differential_geometry.py",
+     "bytes": 14437,
+     "sha256": "cad5e49f3ef1bcf470610ae03dc64cee05b7dcde820a8e13af41128cdc02d080"
+    },
+    {
+     "path": "Spateo/spateo/tdr/morphometrics/morphofield_dg/GPVectorField.py",
+     "bytes": 10404,
+     "sha256": "7e654a92d6ed59028a048dafcbb3734840dfd7eff75146f4d856896263e89ae5"
+    },
+    {
+     "path": "Spateo/spateo/tdr/morphometrics/morphofield_dg/__init__.py",
+     "bytes": 223,
+     "sha256": "80288812cfd6132f0e45ae414adaab2309aec77628b616d0713a760ffaf27d1c"
+    },
+    {
+     "path": "Spateo/spateo/tdr/widgets/clip.py",
+     "bytes": 6550,
+     "sha256": "00b65d3db86db4981a58d8192010474ae68b9d00ec43287d189675f84dc72ee2"
+    },
+    {
+     "path": "Spateo/spateo/tdr/widgets/pick.py",
+     "bytes": 7127,
+     "sha256": "845da40405f8021f78762f05c10640097039e0f4457eb29677bc43f8b51f0813"
+    },
+    {
+     "path": "Spateo/spateo/tdr/widgets/slice.py",
+     "bytes": 9324,
+     "sha256": "c0790e24ad06549ae194b3d7da13cc14bdeedba669ee1072acfaf6c3e79bfbaa"
+    },
+    {
+     "path": "Spateo/spateo/tdr/widgets/utils.py",
+     "bytes": 497,
+     "sha256": "94e25117ed6427e2bf2831e2daf936cef44267b1c3e0980faf19b22a2c068eb2"
+    },
+    {
+     "path": "Spateo/spateo/tdr/widgets/__init__.py",
+     "bytes": 243,
+     "sha256": "ef2a8f6a7e8139c23a357588f5d6a155f4d21e4f9edd757153336892a445772b"
+    },
+    {
+     "path": "Spateo/spateo/tools/architype.py",
+     "bytes": 7375,
+     "sha256": "bbb832d1ade70b700984fe6ada43fa5994bde1d8c01e7f9b4e0671ad978b7027"
+    },
+    {
+     "path": "Spateo/spateo/tools/cci_fdr.py",
+     "bytes": 2302,
+     "sha256": "ea1d72d3bfa056ef2da2be4f0777aa944838fb480e519fc2f64681fa0376f092"
+    },
+    {
+     "path": "Spateo/spateo/tools/cci_two_cluster.py",
+     "bytes": 23597,
+     "sha256": "88afaaae7324d89b83a02daa0d7502ea190bbcc247fd4a88056b8731f1049c1d"
+    },
+    {
+     "path": "Spateo/spateo/tools/cell_communication.py",
+     "bytes": 24281,
+     "sha256": "95449a160e6d0556efd44964bdd313a66c2d43d886e32324e8ba05399aec5347"
+    },
+    {
+     "path": "Spateo/spateo/tools/cluster_degs.py",
+     "bytes": 21117,
+     "sha256": "571ab09c73822baeb1481b294ce7d371134185a50203833801df3dd834a00c74"
+    },
+    {
+     "path": "Spateo/spateo/tools/cluster_lasso.py",
+     "bytes": 3634,
+     "sha256": "f7433f2633951acda9e13868b555b51fe33726fd462503c839efb071fdc4d4de"
+    },
+    {
+     "path": "Spateo/spateo/tools/coarse_align.py",
+     "bytes": 8472,
+     "sha256": "0150e55775798cbcd1df851da7797b3da59cfbf50c64f095447590b4dd055c22"
+    },
+    {
+     "path": "Spateo/spateo/tools/dimensionality_reduction.py",
+     "bytes": 36349,
+     "sha256": "270352a595881eb65228488612c95d3d4dd25cb9233e198f970bdf84eaabf9fe"
+    },
+    {
+     "path": "Spateo/spateo/tools/find_neighbors.py",
+     "bytes": 35969,
+     "sha256": "3c5f6972a72d10b44f2928aa2b4e91b27b962ca7a8650891c8e901b7bb97210c"
+    },
+    {
+     "path": "Spateo/spateo/tools/gene_expression_variance.py",
+     "bytes": 21629,
+     "sha256": "30968627874113e99712e2b68555aa71ef8af824edff43004eb121b155c03a9d"
+    },
+    {
+     "path": "Spateo/spateo/tools/glm.py",
+     "bytes": 9572,
+     "sha256": "82837219aa09512d9bebd9e3e3bab91a1fa8449b595cc45b406a2b960c57c05c"
+    },
+    {
+     "path": "Spateo/spateo/tools/labels.py",
+     "bytes": 18366,
+     "sha256": "c418816b3a1141e395d09e5970dd54935ea4b8b3f2ed6f092f2ced7313de7070"
+    },
+    {
+     "path": "Spateo/spateo/tools/lisa.py",
+     "bytes": 18554,
+     "sha256": "14654c474682fcd05ac5ef2755654785118dfb8633fbaabae1d838cbeb7465e5"
+    },
+    {
+     "path": "Spateo/spateo/tools/live_wire.py",
+     "bytes": 9057,
+     "sha256": "bc6cae535f1f2ddfa05fde7fae7ef1d6d77b4c72a0ef085d8a7e450a3cf5066c"
+    },
+    {
+     "path": "Spateo/spateo/tools/roi.py",
+     "bytes": 15167,
+     "sha256": "f1386e669469e899dd14b69523fa652c1740e3384f3a00f0225fe72cb7c539f0"
+    },
+    {
+     "path": "Spateo/spateo/tools/spatially_variable_gene_ot.py",
+     "bytes": 8604,
+     "sha256": "4a50cabb0344ff0b5026cf64567f408b7293403130e895409953e843b7a93fab"
+    },
+    {
+     "path": "Spateo/spateo/tools/spatial_correlation.py",
+     "bytes": 9739,
+     "sha256": "d23a7665604e8a42de0cc4d4516f9b697b24390da6fcfc102e004c57fcc497dd"
+    },
+    {
+     "path": "Spateo/spateo/tools/spatial_degs.py",
+     "bytes": 6541,
+     "sha256": "b2cddd514ae2190e3a2658e2723dcff97ef0fff420b301929220c5569fc497d2"
+    },
+    {
+     "path": "Spateo/spateo/tools/spatial_smooth.py",
+     "bytes": 21989,
+     "sha256": "e97809afd8fbff0738d746191801a7f64c07263288c2706871d9205320824b05"
+    },
+    {
+     "path": "Spateo/spateo/tools/utils.py",
+     "bytes": 15039,
+     "sha256": "d6e19a17f4824be8192b5d1d3f8f8a0e83852b1c0a8e30d4e9c46377c5cd83b0"
+    },
+    {
+     "path": "Spateo/spateo/tools/__init__.py",
+     "bytes": 1109,
+     "sha256": "8742c0b27ff271af48bbd81bb8a9402e7329f169ff3ce13ad1d7433f9d4c8bc3"
+    },
+    {
+     "path": "Spateo/spateo/tools/CCI_effects_modeling/distributions.py",
+     "bytes": 46990,
+     "sha256": "76300e39a4405813309e9e0199f9f0b592034649ab37dbd8688cab90a0e9251d"
+    },
+    {
+     "path": "Spateo/spateo/tools/CCI_effects_modeling/MuSIC.py",
+     "bytes": 212612,
+     "sha256": "17039b7309fbb60853af315b64ff7339564b9dfb5b532a90c4726b4c605f6806"
+    },
+    {
+     "path": "Spateo/spateo/tools/CCI_effects_modeling/MuSIC_downstream.py",
+     "bytes": 415388,
+     "sha256": "0bd22ab9fc758d088bf655ecbb9077acfde1ca1dde7c56ba8d76f7580c65cfcd"
+    },
+    {
+     "path": "Spateo/spateo/tools/CCI_effects_modeling/MuSIC_upstream.py",
+     "bytes": 18572,
+     "sha256": "2de0723de9eff256afb6ff95f79cb6e1dbc243f691f2984a759e74d5e1e49b9c"
+    },
+    {
+     "path": "Spateo/spateo/tools/CCI_effects_modeling/regression_utils.py",
+     "bytes": 35020,
+     "sha256": "db32ddb86e99c1a10901b5b04870933dba8528a2cce5afa723e021e09d863eec"
+    },
+    {
+     "path": "Spateo/spateo/tools/CCI_effects_modeling/SWR.py",
+     "bytes": 43281,
+     "sha256": "200929fba8b71efd272f405855014a61124349ebe18212b2a49423e82ee2f2b1"
+    },
+    {
+     "path": "Spateo/spateo/tools/CCI_effects_modeling/__init__.py",
+     "bytes": 388,
+     "sha256": "0432908d27278f6aa57488749184eb9c2e6230fe2c5ff821b04b9d489f232445"
+    },
+    {
+     "path": "Spateo/spateo/tools/cluster/cluster_spagcn.py",
+     "bytes": 5384,
+     "sha256": "a38bc9161e4e010b53c720d85e2513c04ba24097eddeedf90985cc0dfd709e1e"
+    },
+    {
+     "path": "Spateo/spateo/tools/cluster/find_clusters.py",
+     "bytes": 17757,
+     "sha256": "b8bff59d369fbaaaa4e2006b42c0889f51b2dd9c7508c1a44fe83c4c81cb7c06"
+    },
+    {
+     "path": "Spateo/spateo/tools/cluster/leiden.py",
+     "bytes": 7271,
+     "sha256": "3f63dcf6bb2c0fe6c77ab7ea2907c009fc009e62f8277d1af23e8eaaab30c4f3"
+    },
+    {
+     "path": "Spateo/spateo/tools/cluster/spagcn_utils.py",
+     "bytes": 19765,
+     "sha256": "7953d2990d81f88de2275ec064547575ca16e36eeb905cf4137c2d9a9f9989f5"
+    },
+    {
+     "path": "Spateo/spateo/tools/cluster/utils.py",
+     "bytes": 12355,
+     "sha256": "74694535aa59c6555d5e51b68b5624a0b689fd7d594c7ba51989dd5458169e4f"
+    },
+    {
+     "path": "Spateo/spateo/tools/cluster/_stagate.py",
+     "bytes": 6561,
+     "sha256": "0096201158cba7d64f73f6594898d8bdda329242fbdfe6d3aa0463f5e9c93927"
+    },
+    {
+     "path": "Spateo/spateo/tools/cluster/__init__.py",
+     "bytes": 287,
+     "sha256": "797a94900459de76cfc36bcafdba3ca4a35fb2b7857b6f06696553315b30f248"
+    },
+    {
+     "path": "Spateo/spateo/tools/database/human_cofactors.csv",
+     "bytes": 1113626,
+     "sha256": "340c71989d4f094f09e11c682959d83a8b979e57befaf9bc4a5e6dacc450025f"
+    },
+    {
+     "path": "Spateo/spateo/tools/database/human_GRN.csv",
+     "bytes": 134,
+     "sha256": "b9b2661a9fe19aee421da9c3cc1e2076b2abc85130ff366e33b6ebeff575e0b2"
+    },
+    {
+     "path": "Spateo/spateo/tools/database/human_RBP_db.csv",
+     "bytes": 2408595,
+     "sha256": "7d7c9acb01b28f682ab52f27e55d3f51de11ead20dfc5df1f700cca12ccf7acd"
+    },
+    {
+     "path": "Spateo/spateo/tools/database/human_receptor_TF_db.csv",
+     "bytes": 5041504,
+     "sha256": "b8249fe537a12c590dd5e8903a5336962cbe53c72d0521724a0f1fc6baca3436"
+    },
+    {
+     "path": "Spateo/spateo/tools/database/human_TF_target_db.csv",
+     "bytes": 469329,
+     "sha256": "bf47bc2a944acd04c498c13e668a9eb4cd8d75d73aae832722fa5297a1bef8e0"
+    },
+    {
+     "path": "Spateo/spateo/tools/database/human_TF_TF_db.csv",
+     "bytes": 190855,
+     "sha256": "f082f9682f906b35601a8572cda701feb42acfa932568f72952f86e27d6cd2f9"
+    },
+    {
+     "path": "Spateo/spateo/tools/database/lr_db_human.csv",
+     "bytes": 158751,
+     "sha256": "7b1003bbb77a5a8e6dd6c0a4a426277e909a641248fd923cb6bfd632179a8a38"
+    },
+    {
+     "path": "Spateo/spateo/tools/database/lr_db_mouse.csv",
+     "bytes": 118905,
+     "sha256": "653d19ed0a2ca27ac633eec0a26abdb88e20b60786a3e93b1d1ecaf6c866a999"
+    },
+    {
+     "path": "Spateo/spateo/tools/database/lr_network_axolotl.csv",
+     "bytes": 50589,
+     "sha256": "73a569f1a439c2d4301355ee7ef73ff715a13d26b862520886ecb1d05958eb36"
+    },
+    {
+     "path": "Spateo/spateo/tools/database/lr_network_drosophila.csv",
+     "bytes": 802541,
+     "sha256": "a82356f76b52a08a7feade525e1e131023fc14869ec5f2c2515567408fe930fd"
+    },
+    {
+     "path": "Spateo/spateo/tools/database/lr_network_zebrafish.csv",
+     "bytes": 321890,
+     "sha256": "1a06e9a9a338f6d8f65a0c4590472f2d5c6be7caf0bbbcc8fe64689cffb6cf0c"
+    },
+    {
+     "path": "Spateo/spateo/tools/database/mouse_cofactors.csv",
+     "bytes": 853346,
+     "sha256": "f644b362c2a3c833598689a4d49b1a4f0a0bb4e243732d884b1f5c7fe1fba0e0"
+    },
+    {
+     "path": "Spateo/spateo/tools/database/mouse_GRN.csv",
+     "bytes": 133,
+     "sha256": "bbc04915bdc9cebed4b8d89d505b5009763a6b87eba9faab4d1e25f35e600c24"
+    },
+    {
+     "path": "Spateo/spateo/tools/database/mouse_RBP_db.csv",
+     "bytes": 950658,
+     "sha256": "40b2aa8305df6f87ca218a9346518b91efba4655f4f363094851ab00d290030a"
+    },
+    {
+     "path": "Spateo/spateo/tools/database/mouse_receptor_TF_db.csv",
+     "bytes": 2084889,
+     "sha256": "2d8e2bc74bda90a28ca6e1cfddd81ad24e7444b03f826eae25bc180a73685df3"
+    },
+    {
+     "path": "Spateo/spateo/tools/database/mouse_TF_target_db.csv",
+     "bytes": 100125,
+     "sha256": "829c9a0d91facdcdf8d1e5cc99b5a4fd1c8b3b7f4d28f350f6c0ee86bd87287f"
+    },
+    {
+     "path": "Spateo/spateo/tools/database/mouse_TF_TF_db.csv",
+     "bytes": 281725,
+     "sha256": "79f8b393a8d0459d8cddcf286e88c9e394e6b1000dc527f2d7dbe0d301bf65c8"
+    }
+   ]
+  },
+  "STAligner": {
+   "status": "packed",
+   "commit": "85ca4ce34072a37b949733aa55a3d3854ed89038",
+   "n_files": 12,
+   "bytes": 54953,
+   "files": [
+    {
+     "path": "STAligner/LICENSE",
+     "bytes": 1086,
+     "sha256": "599ad84aa32fa3034e0556fae984eb62c1c03ee57870f78a68b93061337598ee"
+    },
+    {
+     "path": "STAligner/README.md",
+     "bytes": 3536,
+     "sha256": "493e7d83809182148066f0a91381d1cae95d4fc09dbc7fa084d0aa4d86cb4082"
+    },
+    {
+     "path": "STAligner/requirement.txt",
+     "bytes": 325,
+     "sha256": "15a621a8767ee74cfaac17223b068c81c2a8e2d6338562432e4c5d0be628fff9"
+    },
+    {
+     "path": "STAligner/requirement_for_macOS.txt",
+     "bytes": 323,
+     "sha256": "d4eab0d7ec4fedd7fb86bab5c7d602ca09e355877d2134a9b537ab3f75c6641f"
+    },
+    {
+     "path": "STAligner/setup.py",
+     "bytes": 901,
+     "sha256": "874ef53d83162adb74ea1e51b5f4a437a8046ffcc8e5a3d7c17e9e410d8e3ff1"
+    },
+    {
+     "path": "STAligner/__init__.py",
+     "bytes": 156,
+     "sha256": "132db891b2993584d54f6d697ae6e1efc7355cf5f9917fc99b606004c35714d7"
+    },
+    {
+     "path": "STAligner/STAligner/gat_conv.py",
+     "bytes": 10299,
+     "sha256": "91bd5ab591b22a1604c217fe7aa229a8d09af95c1bc479e6dcac406f05207e7d"
+    },
+    {
+     "path": "STAligner/STAligner/mnn_utils.py",
+     "bytes": 4969,
+     "sha256": "2e145c44777aee2dd7ad9840def40b7ebf6e48a88d70e90813e7c4514355af74"
+    },
+    {
+     "path": "STAligner/STAligner/STALIGNER.py",
+     "bytes": 1666,
+     "sha256": "28cc00b0bc7c7dbf61bf45b56a17861365b24434f1e06e0c32a3b7a0016a2176"
+    },
+    {
+     "path": "STAligner/STAligner/ST_utils.py",
+     "bytes": 13944,
+     "sha256": "6765d185947e97ce1242904c75fb321699c0af31299e60b0f64c6d2bb8d0dd29"
+    },
+    {
+     "path": "STAligner/STAligner/train_STAligner.py",
+     "bytes": 17371,
+     "sha256": "6f591ffc4283154866e34e4b3c35fb455a804ed6a4b18900b280c2c89846362a"
+    },
+    {
+     "path": "STAligner/STAligner/__init__.py",
+     "bytes": 377,
+     "sha256": "37448a0fd21db01ce30cfa3f40311c94a8a31d3415e1841e02ff7702583c125e"
+    }
+   ]
+  },
+  "SPIRAL": {
+   "status": "packed",
+   "commit": "5e043a9e583d6d8507866a194325821383d86f5e",
+   "n_files": 13,
+   "bytes": 50911,
+   "files": [
+    {
+     "path": "SPIRAL/README.md",
+     "bytes": 1152,
+     "sha256": "35de7f7c49e7539c17f8b67639db8d388c553446fabba03344249d6acf1c5e2e"
+    },
+    {
+     "path": "SPIRAL/requirements.txt",
+     "bytes": 192,
+     "sha256": "a92ce544c64252d6f5a365b5218f3dd9e50d7e3a7a85f335cc4574ad5fca6ec5"
+    },
+    {
+     "path": "SPIRAL/setup.py",
+     "bytes": 1148,
+     "sha256": "80abe76295df6ada3eeb4496dca620a43489ecd35e7f5373fe8cb3ded26a03d2"
+    },
+    {
+     "path": "SPIRAL/pytorch_revgrad/functional.py",
+     "bytes": 491,
+     "sha256": "299c58a78fc4833716e5d135877fbde193c63ff97ca62213ac90a255bafa70f6"
+    },
+    {
+     "path": "SPIRAL/pytorch_revgrad/module.py",
+     "bytes": 498,
+     "sha256": "01f72e94c85e8d75504324a1cadff4b04ad85f0a9029956e6288d443ba6b1d6a"
+    },
+    {
+     "path": "SPIRAL/pytorch_revgrad/version.py",
+     "bytes": 44,
+     "sha256": "c8e6dc3db30caf629ca528ad3d811a2c2408adec458ca9a8a2d29c9834a5da8d"
+    },
+    {
+     "path": "SPIRAL/pytorch_revgrad/__init__.py",
+     "bytes": 149,
+     "sha256": "9af0235c881919af4d6d9c54bfd0e8415c1a69a3e59631ec4d68290d0e98f765"
+    },
+    {
+     "path": "SPIRAL/spiral/CoordAlignment.py",
+     "bytes": 10045,
+     "sha256": "19254d2642f3aa346b164ec7e724fe53d6c580b6d5c878ed528510fd5b09c72b"
+    },
+    {
+     "path": "SPIRAL/spiral/layers.py",
+     "bytes": 5687,
+     "sha256": "c50a9b3a587312ae62940dff5b600818cbc478df2228092aef79b7365dce824c"
+    },
+    {
+     "path": "SPIRAL/spiral/main.py",
+     "bytes": 6223,
+     "sha256": "21d59d4372b6f5a2a25ab9dedddd15d38dce3192c9f6d12f492c7906f4f7811a"
+    },
+    {
+     "path": "SPIRAL/spiral/model.py",
+     "bytes": 9792,
+     "sha256": "432ef7cf642075b2395826a5c580a00991688ced229523070387567794c611da"
+    },
+    {
+     "path": "SPIRAL/spiral/utils.py",
+     "bytes": 15149,
+     "sha256": "eeca73a46ebd60d8d714dfbf31363501d1b5f88bdf9a12b404d40c09d7f8b86e"
+    },
+    {
+     "path": "SPIRAL/spiral/__init__.py",
+     "bytes": 341,
+     "sha256": "f6a9e90ca28f5917a44f017cd577429cea0a95db7e447dd7c29d9aaff63d3087"
+    }
+   ]
+  }
+ }
+}

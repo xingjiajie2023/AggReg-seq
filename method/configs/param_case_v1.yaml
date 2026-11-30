@@ -1,0 +1,110 @@
+# Parameter sensitivity (one-factor-at-a-time) + fixed-rule case studies.
+# Locked BEFORE any scan value is run. The main method is C3 and stays C3;
+# no scan value is ever written back into the main table or the cases.
+protocol: param_case_v1
+created: 2026-11-13
+frozen: true
+seed: 0
+main_method: C3_center_fine_tail
+main_method_definition: >-
+  PCA-MNN init -> centre-point geometry, fine-only, molecular feedback, frozen
+  B2, robust shared affine with upstream pose anchor -> final 5-step robust
+  rigid fit.
+
+# ---- frozen assets (identical for both datasets) ------------------------
+model_ckpt: outputs/a0_capacity/seed0/best.pt
+head_ckpt: outputs/p5_cost/pilot/seed0/b2/best.pt
+head_mode: edge_zerores
+p5_config: configs/p5_cost.yaml
+feature_pca: outputs/manifests_shift_v0/feature_pca.npz
+stair_vendor: baselines/vendor/STAIR
+source_config: configs/center_combo_ablation.yaml
+
+# ---- everything held at the C3 default while one factor moves -----------
+fixed:
+  center_geometry: true          # C3 backend, fixed in every scan point
+  use_coarse: false              # fine-only, fixed
+  rigid_tail: true               # final 5-step rigid fit, fixed
+  lambda_anchor_upstream: 0.1    # upstream shared-affine pose anchor
+  lambda_anchor_tail: 0.0        # final rigid fit (no anchor)
+  n_robust_upstream: 5
+  n_iter_tail: 5
+  tail_ridge: 1.0e-6
+  max_backtracks: 3
+  eta_init: 1.0
+  tail_rigid: true
+  w_fine: 1.0
+  w_delta_obj: 1.0
+  residual_clip: 5.0
+  feedback_clip: 5.0
+  eta_native_rounds: 3           # warm start is model.n_rounds, NOT p3_rounds
+
+init:
+  pca_k: 30
+  num_mnn: 1
+  seed: 0
+
+# ---- five factors, one at a time (values pre-registered) ----------------
+params:
+  beta_feedback:
+    default: 1.0
+    grid: [0.0, 0.25, 0.5, 1.0, 2.0]
+    unit: multiplier
+    target: explicit molecular-feedback term injected into the matching cost
+  alpha_B2:
+    default: 1.0
+    grid: [0.0, 0.25, 0.5, 1.0, 2.0]
+    unit: multiplier
+    target: learned edge-cost correction delta_C (matching cost + acceptance)
+  lam_trust:
+    default: 0.01
+    grid: [0.001, 0.003, 0.01, 0.03, 0.1]
+    unit: KL weight
+    target: plan trust-region KL against P0 (solve update + acceptance)
+  huber_scale:
+    default: 1.5
+    grid: [0.5, 1.0, 1.5, 2.0, 3.0]
+    unit: threshold multiplier
+    target: Huber threshold in the upstream robust fit AND the final rigid tail
+  p3_rounds:
+    default: 3
+    grid: [1, 2, 3, 4, 5]
+    unit: outer rounds
+    target: P3 fine outer loop only (warm start stays at 3 rounds)
+
+# ---- data: the SAME 12+12 generated pairs, never resampled --------------
+datasets:
+  dev:
+    manifest: outputs/manifests_shift_v0/shift_val.jsonl
+    spateo_per_pair: outputs/baselines/per_pair.csv
+    spateo_pred_root: outputs/baselines/per_pair/Spateo
+  embryo2:
+    manifest: outputs/embryo2_frozen/inputs/manifest.jsonl
+    spateo_per_pair: outputs/embryo2_frozen/per_pair.csv
+    spateo_pred_root: outputs/embryo2_frozen/spateo
+
+# ---- reference totals already on disk (never re-run here) --------------
+reference_totals:
+  dev:     {warp_ntre: 0.003453, plan_acc: 0.8558, transport_ntre: 0.014053}
+  embryo2: {warp_ntre: 0.006333, plan_acc: 0.8325, transport_ntre: 0.015950}
+
+# ---- case selection (fixed before looking at any scan value) -----------
+cases:
+  n_per_dataset: 3
+  K1_typical: "sort default-C3 nTRE ascending, tie by pair_id, take index 5"
+  K2_high_aggregation: "f_fine==8: largest N, tie by pair_id ascending, first not already selected"
+  K3_limitation: "among the rest: max (default-C3 nTRE - Spateo nTRE), tie by pair_id; if that max is negative label it relative_gap, not failure"
+  correspondence_contrast_configs: [default, beta_feedback=0, alpha_B2=0]
+  type_composition:
+    divergence: "Jensen-Shannon base 2 (not the square root)"
+    top_k_types: 5
+    other_bucket: true
+
+scoring:
+  reference: eval_p3.py::ntre
+  D: "meta.json::diag (unchanged)"
+  plan_acc: "(argmax(N*Pi,1) == spot_of_cell_fine).mean()"
+  geom_acc: "(nearest observable fine spot == spot_of_cell_fine).mean()"
+  seeds_note: "mean+-sd is the 12 tasks of one dataset, NOT training-seed repeats"
+
+out: outputs/param_case_v1

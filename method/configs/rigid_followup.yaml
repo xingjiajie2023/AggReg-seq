@@ -1,0 +1,46 @@
+# R2 / C0 rigid-followup configuration. Locked BEFORE running.
+# R2: frozen G3 fine/coarse plan + the SAME rigid robust fitter as R1.
+# C0: frozen P3 (NO B2) plan from the existing A0 seed0 cache + same rigid fitter.
+# No retraining, no new network, no OT recomputation, no B2 call.
+protocol: aggreg_rigid_followup
+created: 2026-11-12
+frozen: true
+seed: 0
+split: shift_val
+manifest: outputs/manifests_shift_v0/shift_val.jsonl
+feature_pca: outputs/manifests_shift_v0/feature_pca.npz
+model_ckpt: outputs/a0_capacity/seed0/best.pt
+head_ckpt: outputs/p5_cost/pilot/seed0/b2/best.pt
+head_mode: edge_zerores
+p5_config: configs/p5_cost.yaml
+stair_vendor: baselines/vendor/STAIR
+
+geometry_root: outputs/ntre_geometry          # G0 / G3 / R1 (read-only)
+p3_cache_root: outputs/p3/main/a0_capacity/seed0/shared_transform_multiview
+out: outputs/rigid_followup
+
+# Parameters copied verbatim from configs/ntre_geometry.yaml::robust
+robust:
+  n_iter: 5
+  huber_scale: 1.5
+  ridge: 1.0e-6
+  max_backtracks: 3
+  eta_init: 1.0
+  rigid: true
+  lambda_anchor: 0.0     # REQUIRED by the prompt for both groups
+  acceptance: "constrained rigid WLS minimiser, no backtracking (same rule as R1)"
+  normalize_by: "observable source span ls = ||ptp(source_xy)||; scoring D = meta.diag unchanged"
+
+groups:
+  R2: "G3 final fine/coarse plan FROZEN + 5-step robust RIGID refit, lambda_anchor=0; no OT, no B2 call"
+  C0: "A0 seed0 P3 shared_transform_multiview plan (NO B2 residual head) FROZEN + 5-step robust RIGID refit, lambda_anchor=0"
+
+comparison:
+  baseline_groups: [G0, G3, R1]    # read from geometry_root, not recomputed
+  scoring:
+    reference: "eval_p3.py::ntre"
+    D: "meta.json::diag (unchanged)"
+    cells: "all N source cells"
+    metrics: [warp_ntre, warp_median, warp_p90, pck_0.01, transport_ntre,
+              plan_acc, geom_acc, walltime_s, end_to_end_s]
+target_warp_ntre: 0.01

@@ -1,0 +1,97 @@
+# P5 cost-correction configuration snapshot (locked BEFORE any pilot tuning).
+# This is the single source of truth for train_p5_cost.py / eval_p5.py.
+protocol: aggreg_p5_residual_cost
+created: 2026-11-12
+base_checkpoint_arm: a0_capacity
+base_checkpoint_seeds: [0, 1, 2]
+pilot_seed: 0
+frozen: true                 # encoder / matcher / capacity head / geometry frozen
+trainable_module: ResidualCostHead
+
+# ---- exact P3 locked configuration (REPORT_P3.md / run_p3.py) --------------
+p3_locked:
+  rounds: 3
+  w_fine: 1.0
+  w_coarse: 0.1
+  lam_geo: 1.0
+  lam_consistency: 0.0
+  lam_trust: 0.01
+  lam_reg: 0.01
+  max_backtracks: 3
+  merge_factor: 2
+  eta_init: 1.0
+  feedback_clip: 5.0
+
+model:
+  epsilon: 0.05
+  tau_target: 1.0
+  inference_iterations: 200
+  refinement_rounds: 3
+  matching_dim: 64
+  frozen_dim: 256
+  geometry_backend: affine
+  use_feedback_trained: false       # A0 ablation (resolved from checkpoint name)
+  use_feedback_inference: true      # explicit override, recorded in checkpoints
+  checkpoint_model_flags_present: false
+
+# ---- P5 module ------------------------------------------------------------
+cost:
+  head_modes: [none, bias, edge_zerores, edge]
+  alpha: 1.0                       # fixed, not zero with the last layer
+  eps_ot: 0.05                     # == model.epsilon
+  residual_dim: 16
+  hidden_dim: 64
+  residual_clip: 5.0               # fixed constant; no fitted statistics
+  w_delta_obj: 1.0                 # fixed-cost term in acceptance objective
+  zero_init_output: true
+  truncated_backprop: true         # only last round's fine OT keeps a graph
+  insertion: "cost_f before each of the 3 existing fine-view semi_uot calls"
+  ot_calls_total: 10               # unchanged; no extra OT calls
+
+# ---- training -------------------------------------------------------------
+training:
+  optimizer: AdamW
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  max_steps: 1000
+  validation_interval: 100
+  early_stop_patience_evals: 5
+  lambda_agg: 0.05
+  lambda_delta: 0.001
+  lambda_warp: 0.0
+  teacher_plan_distillation: false
+  cross_view_js: false
+  output_variance_regularizer: false
+  train_manifest: outputs/manifests_v0/train.jsonl
+  train_feature_pca: outputs/manifests_v0/feature_pca.npz
+  val_manifest: outputs/manifests_shift_v0/shift_val.jsonl
+  val_feature_pca: outputs/manifests_shift_v0/feature_pca.npz
+  train_factor_levels_actual: [1, 2]
+  val_factor_levels_actual: [4, 8]
+  n_train_pairs: 12
+  gradient_clip_norm: 1.0
+  sample_order: "(step * 7 + seed) % n_train_pairs"
+
+# ---- fixed model-selection rule (declared before the pilot) ---------------
+selection:
+  primary_metric: val_member_nll_mean    # lower is better
+  warp_guard_relative_to_B0: 0.02        # >2% worse than B0 disqualifies
+  save: [best, last]
+  reason_recorded: true
+  use_test_locked_for_selection: false
+  use_locked_tissue_for_selection: false
+
+pilot_continue_rule:
+  acc_abs_gain_at_least: 0.01            # +1 percentage point vs B0
+  or_transport_relative_gain_at_least: 0.03
+  warp_max_relative_worsening: 0.02
+  also_compare: [B1, B2]
+
+# ---- data provenance ------------------------------------------------------
+data:
+  train_slice: seqfish_s1_z2 (embryo1, 10128 cells x 351 genes)
+  dev_slice: seqfish_s1_z5 (embryo1, 7642 cells x 351 genes)
+  dev_relation: "same physical slice, different optical z-plane; NOT independent tissue"
+  observation_relation: shared_cells_sum
+  locked_tissue_registry: null           # file does NOT exist; independent test NOT run
+  independent_raw_candidate: "~/xjj/3dot_data/original/Crossplatform/adata_seqFISH_mouse_E8.75.h5ad (embryo2, same 351 genes, zero ID overlap) - NOT built/used this round"

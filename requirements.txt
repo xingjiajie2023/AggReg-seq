@@ -1,0 +1,19 @@
+# core analysis stack (used by scripts/, aggsweep/, qc/, round1_*, results/)
+numpy>=1.26
+scipy>=1.10
+pandas>=2.0
+anndata>=0.10
+scikit-learn>=1.3
+matplotlib>=3.7
+pyyaml>=6.0
+
+# optional: exact OT solvers used inside paste_adapter.py
+# pot>=0.9
+
+# optional: baselines (install from upstream, see README)
+# paste-bio
+# scSLAT==0.3.0
+# faiss-gpu
+
+# optional: AggReg model (method/)
+# torch>=2.1

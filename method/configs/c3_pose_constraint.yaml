@@ -1,0 +1,80 @@
+# C3 plan frozen; three geometry outputs compared.
+#
+#   A_I0_init        : the PCA-MNN initial pose (theta_I0), no refit at all
+#   B_C3_rigid_free  : the current C3 final geometry (unconstrained 5-step
+#                      rigid WLS starting from the C3 upstream pose)
+#   C_C3_rigid_init1 : the SAME plan / SAME upstream start / SAME 5 rigid
+#                      WLS iterations, but the pose term is anchored to
+#                      theta_I0 with lambda_init = 1.0
+#
+# The plan (pi) is never touched: it is copied bitwise from the C3 payload.
+# No OT is re-solved, nothing is retrained, no parameter is scanned.
+# dev and embryo2 are reported SEPARATELY and never pooled.
+protocol: c3_pose_constraint_v1
+created: 2026-11-12
+frozen: true
+seed: 0
+lambda_init: 1.0
+
+# ---- frozen upstream (read-only) ---------------------------------------
+c3_source: outputs/center_combo_ablation_v1/predictions/C3_center_fine_tail
+model_ckpt: outputs/a0_capacity/seed0/best.pt
+head_ckpt: outputs/p5_cost/pilot/seed0/b2/best.pt
+stair_vendor: baselines/vendor/STAIR
+
+init:                      # identical to the C3 run; used only to rebuild I0
+  pca_k: 30
+  num_mnn: 1
+  seed: 0
+
+robust:                    # identical to the C3 tail; only lambda_init differs
+  n_iter: 5
+  huber_scale: 1.5
+  ridge: 1.0e-6
+  max_backtracks: 3
+  eta_init: 1.0
+  rigid: true
+  center_geometry: true
+
+multiview:                 # needed by robust_refit's cfg contract (w_coarse unused)
+  w_fine: 1.0
+  w_coarse: 0.1
+
+out: outputs/c3_pose_constraint_v1
+
+datasets:
+  dev:
+    manifest: outputs/manifests_shift_v0/shift_val.jsonl
+  embryo2:
+    manifest: outputs/embryo2_frozen/inputs/manifest.jsonl
+
+groups:
+  A_I0_init:
+    geometry: "theta_I0 applied to source coordinates"
+    ot_calls_extra: 0
+  B_C3_rigid_free:
+    geometry: "5-step rigid WLS, lambda_init = 0 (reproduces C3 bitwise)"
+    ot_calls_extra: 0
+  C_C3_rigid_init1:
+    geometry: "5-step rigid WLS, pose anchored to theta_I0, lambda_init = 1.0"
+    ot_calls_extra: 0
+
+scoring:
+  reference: eval_p3.py::ntre
+  D: "meta.json::diag of each pair (unchanged)"
+  invariance: [pi, plan_acc, transport_ntre, transport_pred]
+
+# ---- context rows only (already-scored tables, never re-run) ------------
+reference_rows:
+  I0_own_plan:
+    dev: outputs/ntre_geometry/per_pair.csv
+    embryo2: outputs/embryo2_frozen/per_pair.csv
+    value: I0
+  C3_previous_round:
+    dev: outputs/center_combo_ablation_v1/per_pair.csv
+    embryo2: outputs/center_combo_ablation_v1/per_pair.csv
+    value: C3_center_fine_tail
+  Spateo:
+    dev: outputs/baselines/per_pair.csv
+    embryo2: outputs/embryo2_frozen/per_pair.csv
+    value: Spateo

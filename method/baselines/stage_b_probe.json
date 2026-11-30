@@ -1,0 +1,184 @@
+{
+ "methods": {
+  "3d-OT": {
+   "module": "lib_3d_OT",
+   "paths": [
+    "Xing-v26/3d-OT-main"
+   ],
+   "tried": [
+    {
+     "env": "aggreg_venv",
+     "status": "ok",
+     "error": null
+    }
+   ],
+   "working_env": "aggreg_venv",
+   "status": "importable"
+  },
+  "SLAT": {
+   "module": "scSLAT",
+   "paths": [
+    "Xing-v26/experiments/baseline_extension_pre_v30/vendor/slat"
+   ],
+   "tried": [
+    {
+     "env": "aggreg_venv",
+     "status": "fail",
+     "error": "ModuleNotFoundError: No module named 'scanpy'"
+    },
+    {
+     "env": "env_slat",
+     "status": "ok",
+     "error": null
+    }
+   ],
+   "working_env": "env_slat",
+   "status": "importable"
+  },
+  "Spateo": {
+   "module": "spateo",
+   "paths": [
+    "agg_consistent_reg/baselines/vendor/Spateo"
+   ],
+   "tried": [
+    {
+     "env": "aggreg_venv",
+     "status": "ok",
+     "error": null
+    }
+   ],
+   "working_env": "aggreg_venv",
+   "status": "importable"
+  },
+  "STalign": {
+   "module": "STalign",
+   "paths": [
+    "Xing-v26/experiments/benchmark_expansion_v26/vendor/stalign"
+   ],
+   "tried": [
+    {
+     "env": "aggreg_venv",
+     "status": "ok",
+     "error": null
+    }
+   ],
+   "working_env": "aggreg_venv",
+   "status": "importable"
+  },
+  "STAIR": {
+   "module": "STAIR",
+   "paths": [
+    "agg_consistent_reg/baselines/vendor/STAIR"
+   ],
+   "tried": [
+    {
+     "env": "aggreg_venv",
+     "status": "ok",
+     "error": null
+    }
+   ],
+   "working_env": "aggreg_venv",
+   "status": "importable"
+  },
+  "GPSA": {
+   "module": "gpsa",
+   "paths": [
+    "Xing-v26/experiments/baseline_extension_pre_v30/vendor/gpsa"
+   ],
+   "tried": [
+    {
+     "env": "aggreg_venv",
+     "status": "ok",
+     "error": null
+    }
+   ],
+   "working_env": "aggreg_venv",
+   "status": "importable"
+  },
+  "STAligner": {
+   "module": "STAligner",
+   "paths": [
+    "agg_consistent_reg/baselines/vendor/STAligner"
+   ],
+   "tried": [
+    {
+     "env": "aggreg_venv",
+     "status": "fail",
+     "error": "ModuleNotFoundError: No module named 'annoy'"
+    },
+    {
+     "env": "env_slat",
+     "status": "fail",
+     "error": "ModuleNotFoundError: No module named 'annoy'"
+    },
+    {
+     "env": "spapath",
+     "status": "fail",
+     "error": "ModuleNotFoundError: No module named 'annoy'"
+    },
+    {
+     "env": "spasda",
+     "status": "fail",
+     "error": "ModuleNotFoundError: No module named 'annoy'"
+    },
+    {
+     "env": "stagate",
+     "status": "fail",
+     "error": "ModuleNotFoundError: No module named 'annoy'"
+    },
+    {
+     "env": "jwd",
+     "status": "fail",
+     "error": "ModuleNotFoundError: No module named 'annoy'"
+    },
+    {
+     "env": "base",
+     "status": "fail",
+     "error": "ModuleNotFoundError: No module named 'sklearn'"
+    }
+   ],
+   "working_env": null,
+   "status": "not_importable"
+  },
+  "SPIRAL": {
+   "module": "spiral",
+   "paths": [
+    "agg_consistent_reg/baselines/vendor/SPIRAL"
+   ],
+   "tried": [
+    {
+     "env": "aggreg_venv",
+     "status": "fail",
+     "error": "ModuleNotFoundError: No module named 'scanpy'"
+    },
+    {
+     "env": "env_slat",
+     "status": "fail",
+     "error": "ModuleNotFoundError: No module named 'ot'"
+    },
+    {
+     "env": "spapath",
+     "status": "ok",
+     "error": null
+    }
+   ],
+   "working_env": "spapath",
+   "status": "importable"
+  },
+  "PASTE": {
+   "module": "paste",
+   "paths": [
+    "Xing-v26/3d-OT-main/Benchmarking"
+   ],
+   "tried": [
+    {
+     "env": "aggreg_venv",
+     "status": "ok",
+     "error": null
+    }
+   ],
+   "working_env": "aggreg_venv",
+   "status": "importable"
+  }
+ }
+}

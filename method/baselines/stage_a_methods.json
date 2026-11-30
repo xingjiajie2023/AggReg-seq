@@ -1,0 +1,447 @@
+{
+ "code_paths": {
+  "3d-OT": [
+   {
+    "path": "Xing-v26/3d-OT-main",
+    "exists": true,
+    "top_files": [
+     "Benchmarking",
+     "LICENSE",
+     "lib_3d_OT"
+    ],
+    "git_head": null,
+    "sources_json": null
+   }
+  ],
+  "SLAT": [
+   {
+    "path": "Xing-v26/experiments/baseline_extension_pre_v30/vendor/slat",
+    "exists": true,
+    "top_files": [
+     "LICENSE",
+     "scSLAT"
+    ],
+    "git_head": null,
+    "sources_json": null
+   },
+   {
+    "path": "Xing-v26/experiments/baseline_extension_pre_v30/vendor/slat/scSLAT",
+    "exists": true,
+    "top_files": [
+     "__init__.py",
+     "__pycache__",
+     "metrics.py",
+     "model",
+     "utils.py",
+     "viz"
+    ],
+    "git_head": null,
+    "sources_json": null
+   }
+  ],
+  "GPSA": [
+   {
+    "path": "Xing-v26/experiments/baseline_extension_pre_v30/vendor/gpsa",
+    "exists": true,
+    "top_files": [
+     "LICENSE.txt",
+     "gpsa"
+    ],
+    "git_head": null,
+    "sources_json": null
+   }
+  ],
+  "STalign": [
+   {
+    "path": "Xing-v26/experiments/benchmark_expansion_v26/vendor/stalign",
+    "exists": true,
+    "top_files": [
+     "LICENSE",
+     "SOURCE.json",
+     "STalign",
+     "requirements.txt",
+     "setup.py"
+    ],
+    "git_head": null,
+    "sources_json": null
+   },
+   {
+    "path": "spatial_atlas/downloads/stalign/landmarks/STalign",
+    "exists": true,
+    "top_files": [
+     "point_annotator.py"
+    ],
+    "git_head": null,
+    "sources_json": null
+   }
+  ],
+  "PASTE": [
+   {
+    "path": "Xing-v26/3d-OT-main/Benchmarking/paste",
+    "exists": true,
+    "top_files": [
+     "PASTE.py",
+     "__init__.py",
+     "helper.py",
+     "visualization.py"
+    ],
+    "git_head": null,
+    "sources_json": null
+   }
+  ],
+  "PASTE2": [
+   {
+    "path": "Xing-v26/3d-OT-main/Benchmarking/paste2",
+    "exists": true,
+    "top_files": [
+     "PASTE2.py",
+     "__init__.py",
+     "__pycache__",
+     "glmpca.py",
+     "helper.py",
+     "model_selection.py",
+     "projection.py"
+    ],
+    "git_head": null,
+    "sources_json": null
+   }
+  ],
+  "CAST": [
+   {
+    "path": "Xing-v26/experiments/benchmark_expansion_v26/vendor/cast",
+    "exists": true,
+    "top_files": [
+     "CAST",
+     "LICENSE",
+     "SOURCE.json",
+     "setup.py"
+    ],
+    "git_head": null,
+    "sources_json": null
+   }
+  ],
+  "STAIR": [],
+  "Spateo": [],
+  "STAligner": [],
+  "SPIRAL": []
+ },
+ "environments": {
+  "aggreg_venv": {
+   "python": "aggsweep_work/venv/bin/python",
+   "exists": true,
+   "probe_rc": 0,
+   "py": "3.12.9",
+   "spec": {
+    "torch": true,
+    "numpy": true,
+    "scipy": true,
+    "scanpy": false,
+    "anndata": true,
+    "sklearn": true,
+    "pandas": true,
+    "paste": true,
+    "paste2": false,
+    "scSLAT": false,
+    "gpsa": false,
+    "spateo": false,
+    "STalign": false,
+    "STAligner": false,
+    "SPIRAL": false,
+    "stair": false,
+    "torch_geometric": true,
+    "torch_scatter": true,
+    "torch_cluster": false,
+    "ot": true,
+    "pot": false,
+    "jax": false,
+    "tensorflow": false,
+    "matplotlib": true,
+    "skimage": false,
+    "numba": false
+   }
+  },
+  "aggreg_venv_slat": {
+   "python": "aggsweep_work/venv_slat/bin/python",
+   "exists": true,
+   "probe_rc": 0,
+   "py": "3.12.9",
+   "spec": {
+    "torch": false,
+    "numpy": true,
+    "scipy": false,
+    "scanpy": false,
+    "anndata": false,
+    "sklearn": false,
+    "pandas": false,
+    "paste": false,
+    "paste2": false,
+    "scSLAT": false,
+    "gpsa": false,
+    "spateo": false,
+    "STalign": false,
+    "STAligner": false,
+    "SPIRAL": false,
+    "stair": false,
+    "torch_geometric": false,
+    "torch_scatter": false,
+    "torch_cluster": false,
+    "ot": false,
+    "pot": false,
+    "jax": false,
+    "tensorflow": false,
+    "matplotlib": false,
+    "skimage": false,
+    "numba": false
+   }
+  },
+  "aggreg_env_slat": {
+   "python": "aggsweep_work/env_slat/bin/python",
+   "exists": true,
+   "probe_rc": 0,
+   "py": "3.11.18",
+   "spec": {
+    "torch": true,
+    "numpy": true,
+    "scipy": true,
+    "scanpy": true,
+    "anndata": true,
+    "sklearn": true,
+    "pandas": true,
+    "paste": false,
+    "paste2": false,
+    "scSLAT": true,
+    "gpsa": false,
+    "spateo": false,
+    "STalign": false,
+    "STAligner": false,
+    "SPIRAL": false,
+    "stair": false,
+    "torch_geometric": true,
+    "torch_scatter": true,
+    "torch_cluster": true,
+    "ot": false,
+    "pot": false,
+    "jax": false,
+    "tensorflow": false,
+    "matplotlib": true,
+    "skimage": false,
+    "numba": true
+   }
+  },
+  "spapath": {
+   "python": "miniconda3/envs/spapath/bin/python",
+   "exists": true,
+   "probe_rc": 0,
+   "py": "3.10.21",
+   "spec": {
+    "torch": true,
+    "numpy": true,
+    "scipy": true,
+    "scanpy": true,
+    "anndata": true,
+    "sklearn": true,
+    "pandas": true,
+    "paste": false,
+    "paste2": false,
+    "scSLAT": false,
+    "gpsa": false,
+    "spateo": false,
+    "STalign": false,
+    "STAligner": false,
+    "SPIRAL": false,
+    "stair": false,
+    "torch_geometric": true,
+    "torch_scatter": true,
+    "torch_cluster": true,
+    "ot": true,
+    "pot": false,
+    "jax": false,
+    "tensorflow": false,
+    "matplotlib": true,
+    "skimage": false,
+    "numba": true
+   }
+  },
+  "spasda": {
+   "python": "miniconda3/envs/spasda/bin/python",
+   "exists": true,
+   "probe_rc": 0,
+   "py": "3.10.21",
+   "spec": {
+    "torch": true,
+    "numpy": true,
+    "scipy": true,
+    "scanpy": false,
+    "anndata": true,
+    "sklearn": true,
+    "pandas": true,
+    "paste": false,
+    "paste2": false,
+    "scSLAT": false,
+    "gpsa": false,
+    "spateo": false,
+    "STalign": false,
+    "STAligner": false,
+    "SPIRAL": false,
+    "stair": false,
+    "torch_geometric": false,
+    "torch_scatter": false,
+    "torch_cluster": false,
+    "ot": false,
+    "pot": false,
+    "jax": false,
+    "tensorflow": false,
+    "matplotlib": true,
+    "skimage": false,
+    "numba": false
+   }
+  },
+  "stagate": {
+   "python": "miniconda3/envs/stagate/bin/python",
+   "exists": true,
+   "probe_rc": 0,
+   "py": "3.8.15",
+   "spec": {
+    "torch": false,
+    "numpy": true,
+    "scipy": true,
+    "scanpy": true,
+    "anndata": true,
+    "sklearn": true,
+    "pandas": true,
+    "paste": false,
+    "paste2": false,
+    "scSLAT": false,
+    "gpsa": false,
+    "spateo": false,
+    "STalign": false,
+    "STAligner": false,
+    "SPIRAL": false,
+    "stair": false,
+    "torch_geometric": false,
+    "torch_scatter": false,
+    "torch_cluster": false,
+    "ot": false,
+    "pot": false,
+    "jax": false,
+    "tensorflow": true,
+    "matplotlib": true,
+    "skimage": false,
+    "numba": true
+   }
+  },
+  "jwd": {
+   "python": "miniconda3/envs/jwd/bin/python",
+   "exists": true,
+   "probe_rc": 0,
+   "py": "3.12.7",
+   "spec": {
+    "torch": true,
+    "numpy": true,
+    "scipy": true,
+    "scanpy": false,
+    "anndata": false,
+    "sklearn": true,
+    "pandas": true,
+    "paste": false,
+    "paste2": false,
+    "scSLAT": false,
+    "gpsa": false,
+    "spateo": false,
+    "STalign": false,
+    "STAligner": false,
+    "SPIRAL": false,
+    "stair": false,
+    "torch_geometric": false,
+    "torch_scatter": false,
+    "torch_cluster": false,
+    "ot": false,
+    "pot": false,
+    "jax": false,
+    "tensorflow": true,
+    "matplotlib": false,
+    "skimage": false,
+    "numba": false
+   }
+  },
+  "base": {
+   "python": "miniconda3/bin/python",
+   "exists": true,
+   "probe_rc": 0,
+   "py": "3.12.9",
+   "spec": {
+    "torch": true,
+    "numpy": true,
+    "scipy": false,
+    "scanpy": false,
+    "anndata": false,
+    "sklearn": false,
+    "pandas": true,
+    "paste": false,
+    "paste2": false,
+    "scSLAT": false,
+    "gpsa": false,
+    "spateo": false,
+    "STalign": false,
+    "STAligner": false,
+    "SPIRAL": false,
+    "stair": false,
+    "torch_geometric": true,
+    "torch_scatter": true,
+    "torch_cluster": false,
+    "ot": false,
+    "pot": false,
+    "jax": false,
+    "tensorflow": false,
+    "matplotlib": true,
+    "skimage": false,
+    "numba": false
+   }
+  }
+ },
+ "network": {
+  "github_ls_remote": {
+   "rc": 124,
+   "out": "",
+   "err": ""
+  },
+  "tsinghua_pypi_mirror": {
+   "rc": 0,
+   "out": "200",
+   "err": ""
+  },
+  "pip_config": {
+   "rc": 0,
+   "out": "global.index-url='https://pypi.tuna.tsinghua.edu.cn/simple'",
+   "err": ""
+  }
+ },
+ "modules": [
+  "torch",
+  "numpy",
+  "scipy",
+  "scanpy",
+  "anndata",
+  "sklearn",
+  "pandas",
+  "paste",
+  "paste2",
+  "scSLAT",
+  "gpsa",
+  "spateo",
+  "STalign",
+  "STAligner",
+  "SPIRAL",
+  "stair",
+  "torch_geometric",
+  "torch_scatter",
+  "torch_cluster",
+  "ot",
+  "pot",
+  "jax",
+  "tensorflow",
+  "matplotlib",
+  "skimage",
+  "numba"
+ ]
+}

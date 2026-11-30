@@ -1,0 +1,69 @@
+[
+ {
+  "name": "STAIR",
+  "url": "https://github.com/yuyuanyuana/STAIR",
+  "commit": "ea8e4750de4838c2a85f84a6627c3fb4e08ab9c8",
+  "source": "existing git clone",
+  "rc": 0
+ },
+ {
+  "name": "Spateo",
+  "url": "https://github.com/aristoteleo/spateo-release",
+  "commit": "1bd8a35e6e7b0dfc712d76b1c32987dc06652774",
+  "branch": "main",
+  "source": "codeload zip",
+  "rc": 0,
+  "files": 321,
+  "bytes": 165471997,
+  "top": [
+   ".gitattributes",
+   ".github",
+   ".gitignore",
+   ".gitmodules",
+   ".pre-commit-config.yaml",
+   ".readthedocs.yaml",
+   "3d-requirements.txt",
+   "LICENSE",
+   "Makefile",
+   "README.md",
+   "SECURITY.md",
+   "dev-requirements.txt",
+   "docs",
+   "pyproject.toml",
+   "requirements.txt",
+   "setup.cfg",
+   "setup.py",
+   "spateo",
+   "tests",
+   "win-requirements.txt"
+  ]
+ },
+ {
+  "name": "STAligner",
+  "url": "https://github.com/zhoux85/STAligner",
+  "commit": "85ca4ce34072a37b949733aa55a3d3854ed89038",
+  "source": "existing git clone",
+  "rc": 0
+ },
+ {
+  "name": "SPIRAL",
+  "url": "https://github.com/guott15/SPIRAL",
+  "commit": "5e043a9e583d6d8507866a194325821383d86f5e",
+  "branch": "main",
+  "source": "codeload zip",
+  "rc": 0,
+  "files": 53,
+  "bytes": 149032470,
+  "top": [
+   "Comparison",
+   "Demo",
+   "Downstream",
+   "Process",
+   "README.md",
+   "pytorch_revgrad",
+   "requirements.txt",
+   "setup.py",
+   "spiral"
+  ]
+ }
+]

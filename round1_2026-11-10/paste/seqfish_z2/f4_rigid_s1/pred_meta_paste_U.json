@@ -1,0 +1,22 @@
+{
+ "method": "paste_U",
+ "mass": "uniform",
+ "alpha": 0.1,
+ "coord_scale": "match",
+ "n_hvg": 2000,
+ "input": "/data01/GaoGuangLai_Grp/JiangWenDuo/xjj/aggsweep_work/data/seqfish_s1_z2.h5ad",
+ "run": "f4_rigid_s1",
+ "factor": 4.0,
+ "deform": "rigid",
+ "seed": 1,
+ "nA": 10128,
+ "nB": 1361,
+ "scale_factor": 5.641314428555803,
+ "M_mean": 47.605812072753906,
+ "pi_sum": 1.0,
+ "pi_row_max_over_sum": 0.9593549371860909,
+ "runtime_s": 76.4,
+ "script_sha256_16": "b55f9cdf11758021",
+ "argv": "aggsweep/paste_adapter.py --runs runs/seqfish_z2 --input data/seqfish_s1_z2.h5ad --coord-scale match --alpha 0.1 --n-hvg 2000 --save-pi --mass uniform --method-name paste_U --pred-dir preds/2026-11-09/seqfish_z2",
+ "written_at": "2026-11-09T20:27:12"
+}

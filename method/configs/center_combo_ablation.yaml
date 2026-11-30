@@ -1,0 +1,105 @@
+# Centre-point geometry x multi-view x final rigid tail: 2x2 combination.
+# Locked BEFORE any run. centre_geometry is FIXED to True in all four groups;
+# the two remaining switches (use_coarse, rigid_tail) are crossed.
+#
+#   C1_center_multi_tail     centre + multi-view + rigid tail  (= prior center_geometry arm, cache)
+#   C2_center_multi_no_tail  centre + multi-view,  no tail     (upstream pose of C1, exported)
+#   C3_center_fine_tail      centre + fine only   + rigid tail
+#   C4_center_fine_no_tail   centre + fine only,   no tail     (upstream pose of C3, exported)
+#
+# Nothing is retrained, no parameter is tuned, no new task is generated.
+protocol: center_combo_ablation_v1
+created: 2026-11-12
+frozen: true
+seed: 0
+
+# ---- frozen assets (identical for both datasets) ------------------------
+model_ckpt: outputs/a0_capacity/seed0/best.pt
+head_ckpt: outputs/p5_cost/pilot/seed0/b2/best.pt
+head_mode: edge_zerores
+p5_config: configs/p5_cost.yaml
+feature_pca: outputs/manifests_shift_v0/feature_pca.npz
+stair_vendor: baselines/vendor/STAIR
+
+# ---- unchanged R2 hyper-parameters (copied from the locked runs) --------
+init:
+  pca_k: 30
+  num_mnn: 1
+  seed: 0
+g3_upstream:
+  lambda_anchor: 0.1        # upstream shared-affine pose anchor (never touched)
+  n_robust: 5
+robust:                      # final rigid tail only
+  n_iter: 5
+  huber_scale: 1.5
+  ridge: 1.0e-6
+  max_backtracks: 3
+  eta_init: 1.0
+  rigid: true
+  lambda_anchor: 0.0
+multiview:                   # identical to the frozen configuration when on
+  w_fine: 1.0
+  w_coarse: 0.1
+  merge_factor: 2
+  lam_consistency: 0.0
+
+out: outputs/center_combo_ablation_v1
+
+# ---- two datasets, reported SEPARATELY (never pooled) -------------------
+datasets:
+  dev:
+    manifest: outputs/manifests_shift_v0/shift_val.jsonl
+    source_config: configs/rigid_followup.yaml
+    c1_reuse: outputs/ablation_r2_v1/predictions/center_geometry/dev
+  embryo2:
+    manifest: outputs/embryo2_frozen/inputs/manifest.jsonl
+    source_config: configs/embryo2_frozen.yaml
+    c1_reuse: outputs/ablation_r2_v1/predictions/center_geometry/embryo2
+
+# ---- the 2x2 ------------------------------------------------------------
+groups:
+  C1_center_multi_tail:
+    center_geometry: true
+    use_coarse: true
+    rigid_tail: true
+    note: "prior center_geometry arm; reused after source/param verification"
+  C2_center_multi_no_tail:
+    center_geometry: true
+    use_coarse: true
+    rigid_tail: false
+    note: "C1 upstream accepted shared affine pose; plan/transport must equal C1"
+  C3_center_fine_tail:
+    center_geometry: true
+    use_coarse: false
+    rigid_tail: true
+    note: "own fine-only plan/solve, then the same 5-step rigid WLS"
+  C4_center_fine_no_tail:
+    center_geometry: true
+    use_coarse: false
+    rigid_tail: false
+    note: "C3 upstream accepted pose; plan/transport must equal C3"
+
+# ---- reference rows (reused, never re-run here) -------------------------
+# The label column is auto-detected: 'group' if present, else 'method'.
+# Reference rows carry NO plan/geom columns unless the source table has them;
+# missing values are reported as NA, never filled in.
+reference_rows:
+  I0:
+    dev: outputs/ntre_geometry/per_pair.csv
+    embryo2: outputs/embryo2_frozen/per_pair.csv
+    value: I0
+  Full_R2_box_geometry:
+    dev: outputs/rigid_followup/per_pair.csv
+    embryo2: outputs/embryo2_frozen/per_pair.csv
+    value: R2
+  Spateo:
+    dev: outputs/baselines/per_pair.csv
+    embryo2: outputs/embryo2_frozen/per_pair.csv
+    value: Spateo
+
+scoring:
+  reference: eval_p3.py::ntre
+  D: "meta.json::diag of each pair (unchanged)"
+  cells: "all N source cells"
+  metrics: [warp_ntre, warp_median, warp_p90, pck_0.01, pck_0.005,
+            plan_acc, geom_acc, transport_ntre]

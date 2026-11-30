@@ -1,0 +1,73 @@
+# R2 component ablation, batch 1. Locked BEFORE any run.
+# Full method is FROZEN R2: PCA-MNN init -> G3 upstream (B2 + robust affine +
+# pose anchor 0.1) -> final rigid robust tail (5 IRLS, lambda_anchor=0).
+# One module removed per arm; nothing is retrained, no parameter is tuned.
+protocol: aggreg_r2_ablation_v1
+created: 2026-11-12
+frozen: true
+seed: 0
+
+# ---- frozen assets (identical for both datasets) ------------------------
+model_ckpt: outputs/a0_capacity/seed0/best.pt
+head_ckpt: outputs/p5_cost/pilot/seed0/b2/best.pt
+head_mode: edge_zerores
+p5_config: configs/p5_cost.yaml
+feature_pca: outputs/manifests_shift_v0/feature_pca.npz
+stair_vendor: baselines/vendor/STAIR
+
+# ---- unchanged R2 hyper-parameters (copied from the locked runs) --------
+init:
+  pca_k: 30
+  num_mnn: 1
+  seed: 0
+g3_upstream:
+  lambda_anchor: 0.1        # A6 sets this to 0 for its own arm only
+  n_robust: 5
+robust:
+  n_iter: 5
+  huber_scale: 1.5
+  ridge: 1.0e-6
+  max_backtracks: 3
+  eta_init: 1.0
+  rigid: true
+  lambda_anchor: 0.0        # final rigid tail, always 0 in R2
+
+out: outputs/ablation_r2_v1
+
+# ---- two datasets, reported SEPARATELY (never pooled) -------------------
+datasets:
+  dev:
+    manifest: outputs/manifests_shift_v0/shift_val.jsonl
+    source_config: configs/rigid_followup.yaml
+    reuse:
+      Full_R2: outputs/rigid_followup/predictions/R2
+      wo_rigid_tail: outputs/ntre_geometry/predictions/G3
+      I0: outputs/ntre_geometry/predictions/I0
+  embryo2:
+    manifest: outputs/embryo2_frozen/inputs/manifest.jsonl
+    source_config: configs/embryo2_frozen.yaml
+    reuse:
+      Full_R2: outputs/embryo2_frozen/predictions/predictions/R2
+      wo_rigid_tail: outputs/embryo2_frozen/predictions/predictions/G3up
+      I0: outputs/embryo2_frozen/predictions/predictions/I0
+
+# ---- arms ---------------------------------------------------------------
+arms:
+  Full_R2: "complete R2 (cache-reused after config/checkpoint verification)"
+  wo_B2: "B2 delta_C identically 0 in matching cost AND acceptance objective"
+  wo_multiview: "fine view only; no coarse solve, no coarse objective/fit term"
+  wo_molecular_cost_feedback: "aggregation-reconstruction gradient = 0 in native loop and P5 loop"
+  wo_MNN_init: "no PCA-MNN init; native initial pose, pose anchor refers to it"
+  wo_robust_weights: "Huber and entropy-confidence weights = 1 (upstream and tail)"
+  wo_pose_anchor: "G3 upstream lambda_anchor = 0 (tail already 0)"
+  wo_rigid_tail: "no final rigid tail; G3/G3up accepted affine coordinates"
+  center_geometry: "projection targets = spot centres instead of rectangles"
+reference_rows:
+  I0: "PCA-MNN init only; reference row, NOT an R2 single-module removal"
+
+scoring:
+  reference: eval_p3.py::ntre
+  D: "meta.json::diag of each pair (unchanged)"
+  cells: "all N source cells"
+  metrics: [warp_ntre, warp_median, warp_p90, pck_0.01, pck_0.005,
+            plan_acc, geom_acc, transport_ntre]

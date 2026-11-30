@@ -1,0 +1,26 @@
+# regenerated benchmark artefacts (91 MB for the 24 seqFISH runs)
+runs/
+**/runs/
+
+# model outputs and checkpoints
+outputs/
+**/checkpoints/
+*.pt
+*.pth
+*.ckpt
+**/logs/
+*.log
+
+# python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env_slat/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

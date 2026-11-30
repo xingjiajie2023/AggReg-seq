@@ -1,0 +1,80 @@
+# Independent-embryo2 frozen evaluation. Locked BEFORE any run.
+# Five groups on the SAME 12 new aggregation tasks; no dev embryo plan is reused.
+protocol: aggreg_embryo2_frozen
+created: 2026-11-12
+frozen: true
+seed: 0
+
+# ---- new specimen -------------------------------------------------------
+# independent specimen: NOT redistributed here, see data/README.md
+h5ad: ../data/embryo2_mouse_E8.75.h5ad
+plane: z5                     # same 2-D plane rule as the dev tasks (dev used z5)
+label_key: celltype           # embryo2 file has 'celltype', not celltype_mapped_refined
+dev_slices:
+  - ../data/seqfish_s1_z2.h5ad
+  - ../data/seqfish_s1_z5.h5ad
+
+# ---- frozen learning assets (unchanged, never refit) --------------------
+model_ckpt: outputs/a0_capacity/seed0/best.pt
+head_ckpt: outputs/p5_cost/pilot/seed0/b2/best.pt
+head_mode: edge_zerores
+p5_config: configs/p5_cost.yaml
+feature_pca: outputs/manifests_shift_v0/feature_pca.npz
+frozen_pca_json: outputs/manifests_shift_v0/feature_pca.json
+dev_split_registry: outputs/manifests_shift_v0/split_registry.json
+stair_vendor: baselines/vendor/STAIR
+
+# ---- task generation (same generator + same rule as dev) ----------------
+base_seed: 20261112
+n_cells: [1024, 512, 256]
+pairs_per_cell_count: 2
+factor_pairs: ["4-8", "8-16"]
+deform: rigid
+deform_amp: 0.0
+
+# ---- paths --------------------------------------------------------------
+out_root: outputs/embryo2_frozen
+out_inputs: outputs/embryo2_frozen/inputs
+out_predictions: outputs/embryo2_frozen/predictions
+spateo_out: outputs/embryo2_frozen/spateo
+
+# ---- five groups --------------------------------------------------------
+groups: [R2, R1, C0, I0, Spateo]
+
+init:
+  name: PCA-MNN I0
+  detail: "CP10K+log1p -> joint PCA(30) -> cosine MNN(1) -> rigid best_fit_transform; NOT full STAIR"
+  pca_k: 30
+  num_mnn: 1
+  use_scale: false
+  seed: 0
+
+robust:
+  n_iter: 5
+  huber_scale: 1.5
+  ridge: 1.0e-6
+  max_backtracks: 3
+  eta_init: 1.0
+  rigid: true
+  lambda_anchor: 0.0        # final rigid post-process, REQUIRED 0
+
+g3_upstream:
+  lambda_anchor: 0.1        # G3 upstream pose anchor, unchanged from the dev run
+  n_robust: 5
+
+spateo:
+  entry: spateo.alignment.morpho_alignment.morpho_align
+  mode: SN-S
+  dissimilarity: kl
+  max_iter: 200
+  dtype: float32
+  device: cpu
+  env: baselines/env_spateo
+  plan_contract: "morpho_align matrix is NOT a Pi-convention plan -> plan_* NA"
+
+scoring:
+  reference: eval_p3.py::ntre
+  D: "meta.json::diag of the NEW pair"
+  cells: "all N source cells"
+  metrics: [warp_ntre, warp_median, warp_p90, pck_0.01, transport_ntre,
+            plan_acc, geom_acc]

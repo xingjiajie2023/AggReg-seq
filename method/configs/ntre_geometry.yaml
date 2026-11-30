@@ -1,0 +1,55 @@
+# nTRE G0-G3 configuration snapshot. Locked BEFORE any full run.
+# Frozen A0 + P5-pilot B2 (head_mode=edge_zerores, seed0 best.pt).
+# Inference-time ONLY: initialisation + geometry fitting. No retraining.
+protocol: aggreg_ntre_geometry
+created: 2026-11-12
+frozen: true
+seed: 0
+split: shift_val
+manifest: outputs/manifests_shift_v0/shift_val.jsonl
+feature_pca: outputs/manifests_shift_v0/feature_pca.npz
+model_ckpt: outputs/a0_capacity/seed0/best.pt
+head_ckpt: outputs/p5_cost/pilot/seed0/b2/best.pt
+head_mode: edge_zerores
+p5_config: configs/p5_cost.yaml
+stair_vendor: baselines/vendor/STAIR
+out: outputs/ntre_geometry
+
+init:
+  name: PCA-MNN I0
+  detail: "STAIR initial alignment ONLY (joint PCA -> cosine MNN -> rigid best_fit_transform); NOT the full STAIR model"
+  expression: "CP10K+log1p applied identically to both sides"
+  pca_k: 30
+  num_mnn: 1
+  use_scale: false
+  seed: 0
+  transform_family_note: "initial pose is rigid; converted to a [3,2] affine theta by least squares on ORIGINAL source coordinates, applied exactly once"
+
+robust:
+  n_iter: 5
+  huber_scale: 1.5          # x observable spot half-diagonal (per-cell p-weighted)
+  ridge: 1.0e-6             # numerical stability only, in centred/D-scaled coords
+  max_backtracks: 3
+  eta_init: 1.0
+  normalize_by: "observable source span ls = ||ptp(source_xy)|| (model length_scale); scoring D = meta.diag is UNCHANGED"
+  confidence: "c_i = clip(1 - H(p_i)/log(M), 0.1, 1); M=1 -> 1; plain weight heuristic, NOT correctness"
+  views: "fine + coarse, merged with w_fine=1.0 / w_coarse=0.1; one GLOBAL transform"
+  acceptance: "observable Huber region objective + lambda_anchor * pose_loss; never truth / nTRE"
+
+groups:
+  I0: "initialisation reference row only (PCA-MNN pose, no plan)"
+  G0: "original A0+P3+B2 (solve_pair_p5, unmodified)"
+  G1: "G0 final fine/coarse plans FROZEN + 5-step robust affine refit; no OT, no B2 call"
+  G2: "PCA-MNN init + original B2/P3 loop (own warm start / P0); plan recomputed"
+  G3: "PCA-MNN init + B2/P3 + robust fit + pose anchor; plan and transform both updated"
+  R1: "small control allowed by prompt 2.7: fixed G0 plan + RIGID robust refit, same setting for all tasks"
+
+lambda_anchor: 0.1
+lambda_anchor_grid: [0.01, 0.1, 1.0]   # used ONLY if G3 shows no improvement; pick by overall dev-set mean
+target_warp_ntre: 0.01
+
+scoring:
+  reference: "eval_p3.py::ntre / eval_p5.py"
+  D: "meta.json::diag (unchanged)"
+  cells: "all N source cells; no label/mask filtering"
+  metrics: [warp_ntre, warp_median, warp_p90, pck_0.01, transport_ntre, plan_correspondence_acc]

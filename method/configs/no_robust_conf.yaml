@@ -1,0 +1,44 @@
+# P0 ablation: remove the two robust re-weightings from the frozen C3 solver.
+#
+# C3_no_robust_conf keeps EVERYTHING else at the frozen default:
+#   centre-point geometry, fine view only, molecular feedback on, frozen B2,
+#   AdamW-free inference (no training), warm start 3 rounds, P3 rounds 3,
+#   upstream pose anchor 0.1, 5-step rigid tail with anchor 0.
+# Only the entropy-confidence weight c_i and the Huber weight are replaced by
+# 1 in BOTH the upstream shared-affine IRLS and the final rigid tail, i.e. a
+# plain equally weighted least-squares fit of the same geometric objective.
+protocol: no_robust_conf_v1
+created: 2026-11-13
+frozen: true
+seed: 0
+
+model_ckpt: outputs/a0_capacity/seed0/best.pt
+head_ckpt: outputs/p5_cost/pilot/seed0/b2/best.pt
+head_mode: edge_zerores
+p5_config: configs/p5_cost.yaml
+feature_pca: outputs/manifests_shift_v0/feature_pca.npz
+stair_vendor: baselines/vendor/STAIR
+
+init:
+  pca_k: 30
+  num_mnn: 1
+  seed: 0
+
+fixed:
+  lambda_anchor_upstream: 0.1
+  n_robust_upstream: 5
+  n_iter_tail: 5
+  lambda_anchor_tail: 0.0
+  tail_ridge: 1.0e-6
+  max_backtracks: 3
+  eta_init: 1.0
+  tail_rigid: true
+  robust_weights: false        # <-- the ONLY change vs C3
+
+out: outputs/no_robust_conf_v1
+
+datasets:
+  dev:
+    manifest: outputs/manifests_shift_v0/shift_val.jsonl
+  embryo2:
+    manifest: outputs/embryo2_frozen/inputs/manifest.jsonl

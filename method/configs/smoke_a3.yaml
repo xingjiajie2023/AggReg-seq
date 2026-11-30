@@ -1,0 +1,70 @@
+ablation: a3_full
+manifest_root: ~/xjj/agg_consistent_reg/outputs/manifests_v0
+output_root: ~/xjj/agg_consistent_reg/outputs
+project: aggreg_a3
+data:
+  aggsweep_root: ~/xjj/aggsweep_work
+  train_manifest: outputs/manifests/train.jsonl
+  val_manifest: outputs/manifests/val.jsonl
+  test_manifest: outputs/manifests/test_locked.jsonl
+  observation_relation: shared_cells_sum
+  split_unit: base_tissue_region
+  train_factor_levels: [1, 2, 4]
+  nested_factor_pairs: [[1, 2], [2, 4]]
+  test_factor_levels: [8, 16]
+  source_cells_train: [256, 512, 1024]
+  train_bg_eps: [0.0]
+  heldout_bg_eps: [0.6]
+  gene_panel: shared_training_panel
+
+model:
+  frozen_dim: 256
+  adapter_hidden_dim: 128
+  matching_dim: 64
+  context_layers: 0
+  refinement_rounds: 3
+  first_order_refinement: true
+  trainable_capacity: true
+
+transport:
+  mode: semi_uot
+  epsilon: 0.05
+  tau_target: 1.0
+  train_iterations: 80
+  inference_iterations: 200
+
+observation:
+  loss: normalized_poisson_deviance
+  raw_count_reconstruction: true
+  exposure_mode: fixed_one
+  background_mode: fixed_zero
+
+geometry:
+  backend: affine
+  use_observed_spot_support: true
+  shared_initialization: mass_blind
+  ridge: 0.00001
+
+training:
+  optimizer: AdamW
+  warmup_lr: 0.001
+  joint_lr: 0.0002
+  weight_decay: 0.0001
+  batch_size_pairs: 1
+  gradient_accumulation_steps: 4
+  capacity_warmup_steps: 30
+  max_joint_steps: 100
+  validation_interval: 50
+  gradient_clip_norm: 1.0
+  train_seeds: [0, 1, 2]
+  selection_metric: val_ntre_warp
+  amp_feature_branch: true
+  amp_transport_and_solve: false
+
+loss_weights:
+  correspondence: 1.0
+  count: 1.0
+  coordinate: 10.0
+  reconstruction: 0.1
+  scale_plan: 0.1
+  scale_count: 0.1
