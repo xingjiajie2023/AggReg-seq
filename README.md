@@ -1,18 +1,5 @@
-# AggReg-seq
+# AggReg
 
-Reference implementation and benchmark harness for **sequence-based spatial
-transcriptomics (seqFISH)**, released with the AggReg manuscript.
-
-This repository contains the part of the project that operates on seqFISH data:
-the raw-data harmonisation steps, the controlled cell-to-spot aggregation
-benchmark with known ground truth, the baseline adapters (PASTE, SLAT, coordinate
-ICP), the evaluation code, the diagnostic analyses (mass / resolution / recovery),
-and the AggReg model code used for training and ablation on this dataset.
-
-The Visium (DLPFC) and Xenium–Visium parts of the manuscript are **not** in this
-repository.
-
----
 
 ## Repository layout
 
